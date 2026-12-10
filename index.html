@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2D6A4F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="台味買菜助手">
+    <link rel="manifest" id="pwaManifestLink">
     <title>台味智慧買菜與菜單規劃助手</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -82,6 +87,9 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
+                <button onclick="showHomeScreenGuide()" class="text-xs sm:text-sm text-sage-700 bg-sage-50 hover:bg-sage-100 border border-sage-200/80 px-3 py-1.5 rounded-lg transition">
+                    <i class="fa-solid fa-mobile-screen-button mr-1"></i>加到主畫面說明
+                </button>
                 <span id="cloudSyncStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70">
                     <i class="fa-solid fa-cloud-arrow-up text-[11px]"></i>
                     <span>記憶已啟用</span>
@@ -4102,6 +4110,1586 @@
                     { heat: '大火', text: '加鹽、黑胡椒與香油拌炒均勻即可起鍋。' }
                 ],
                 tip: '多種菇類一起炒，湯汁鮮甜且口感層次豐富。'
+            },
+
+            // --- 新增 66 道主菜與配菜 (id: e101 ~ e166)，湯品維持 37 道不變，總計 200 道 ---
+            {
+                id: 'e101',
+                name: '黑椒蘆筍炒牛柳',
+                category: '主菜',
+                baseCost: 165,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'high_protein', 'quick'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛肉條(牛柳)', amount: 240, unit: 'g', aisle: '生鮮肉品', cost: 125 },
+                    { name: '綠蘆筍', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 28 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['黑胡椒醬 1.5大匙', '醬油 1大匙', '米酒 1大匙', '太白粉 1小匙'],
+                prep: '牛柳加醬油、米酒與太白粉抓勻；蘆筍切段去老皮；蒜切末。',
+                steps: [
+                    { heat: '大火', text: '熱鍋下油炒牛柳至 7 分熟盛出。' },
+                    { heat: '中大火', text: '爆香蒜末與蘆筍段約 1 分鐘至翠綠。' },
+                    { heat: '大火', text: '牛柳回鍋加黑胡椒醬與醬油快速翻炒均勻即起鍋。' }
+                ],
+                tip: '蘆筍快炒保持脆嫩，與牛肉搭配清爽不膩。'
+            },
+            {
+                id: 'e102',
+                name: '洋蔥醬燒牛肉片',
+                category: '主菜',
+                baseCost: 150,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'kid_friendly', 'quick'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛五花肉片', amount: 240, unit: 'g', aisle: '生鮮肉品', cost: 118 },
+                    { name: '洋蔥', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 14 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '薑絲', amount: 15, unit: 'g', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['醬油 2大匙', '味醂 1.5大匙', '米酒 1大匙', '砂糖 1小匙', '水 60ml'],
+                prep: '洋蔥切絲；青蔥切段；薑切細絲。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香薑絲與洋蔥絲至軟化微甜。' },
+                    { heat: '中火', text: '放入牛肉片拌炒變色，倒入醬油、味醂、米酒、糖與水煮滾。' },
+                    { heat: '中小火', text: '煮至醬汁略收濃稠，放入蔥段拌勻即可起鍋。' }
+                ],
+                tip: '洋蔥甜味融入醬汁中，非常適合鋪在白飯上當丼飯料。'
+            },
+            {
+                id: 'e103',
+                name: '蒜香蘑菇炒牛肉',
+                category: '主菜',
+                baseCost: 155,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'high_protein', 'quick'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛肉片或骰子牛', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 115 },
+                    { name: '洋菇或鮮香菇', amount: 120, unit: 'g', aisle: '新鮮蔬菜', cost: 28 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['醬油 1大匙', '黑胡椒 1/2小匙', '奶油或橄欖油 1大匙', '米酒 1小匙'],
+                prep: '洋菇切片；蒜頭切片；牛肉加米酒與少許黑胡椒略醃。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油炒牛肉至 7-8 分熟盛出。' },
+                    { heat: '中火', text: '放入蒜片與洋菇片炒香至菇類出水變軟。' },
+                    { heat: '大火', text: '牛肉回鍋加醬油、黑胡椒與奶油拌勻即可起鍋。' }
+                ],
+                tip: '洋菇炒出水分後能讓醬汁更鮮甜，最後加一小塊奶油香氣更足。'
+            },
+            {
+                id: 'e104',
+                name: '氣炸蒜香牛肋條',
+                category: '主菜',
+                baseCost: 185,
+                time: 20,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['high_protein', 'savory'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛肋條', amount: 280, unit: 'g', aisle: '生鮮肉品', cost: 165 },
+                    { name: '蒜頭', amount: 4, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '花椰菜或小番茄', amount: 100, unit: 'g', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['海鹽 1/2小匙', '黑胡椒 1/2小匙', '米酒 1大匙', '橄欖油 1小匙'],
+                prep: '牛肋條切適口塊，加米酒、海鹽、黑胡椒與蒜末抓勻醃 10 分鐘。',
+                steps: [
+                    { heat: '氣炸 185°C', text: '牛肋條放入氣炸鍋，185 度氣炸約 10-12 分鐘。' },
+                    { heat: '氣炸 200°C', text: '翻面並加入配菜，200 度再炸 3-4 分鐘至表面微焦熟透。' },
+                    { heat: '靜置切塊', text: '取出靜置 3 分鐘後即可享用，咬勁十足。' }
+                ],
+                tip: '牛肋條帶筋與油脂，氣炸後口感Q彈有嚼勁。'
+            },
+            {
+                id: 'e105',
+                name: '台式醬炒牛肉高麗菜',
+                category: '主菜',
+                baseCost: 145,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'zero_waste'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛肉片', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 112 },
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 11 }
+                ],
+                seasonings: ['醬油 1.5大匙', '沙茶醬 1小匙(可選)', '米酒 1小匙', '鹽 1/4小匙'],
+                prep: '高麗菜手撕大片；蒜頭拍碎。',
+                steps: [
+                    { heat: '大火', text: '熱鍋下油炒牛肉片至變色盛出。' },
+                    { heat: '大火', text: '爆香蒜頭與沙茶醬，放入高麗菜大火快炒並加少許水燜 40 秒。' },
+                    { heat: '大火', text: '牛肉回鍋加醬油與鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '高麗菜脆甜搭配牛肉香氣，是一道省事又均衡的家常菜。'
+            },
+            {
+                id: 'e106',
+                name: '蔥薑炒雞腿塊',
+                category: '主菜',
+                baseCost: 120,
+                time: 18,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'high_protein', 'kid_friendly'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '去骨雞腿肉', amount: 260, unit: 'g', aisle: '生鮮肉品', cost: 90 },
+                    { name: '青蔥', amount: 2, unit: '支', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '嫩薑或老薑', amount: 25, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['醬油 1.5大匙', '米酒 1.5大匙', '砂糖 1/2小匙', '白胡椒粉 少許'],
+                prep: '雞腿肉切塊；青蔥切段（蔥白蔥綠分開）；薑切片、蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油，雞皮朝下煎至微金黃出油，再放入薑片、蒜末與蔥白炒香。' },
+                    { heat: '中火', text: '加入醬油、米酒、糖與白胡椒粉翻炒至雞肉熟透入味。' },
+                    { heat: '大火', text: '最後放入蔥綠快速拌炒 15 秒即可起鍋。' }
+                ],
+                tip: '雞腿肉先煎出油再爆香辛香料，香氣會更濃郁。'
+            },
+            {
+                id: 'e107',
+                name: '香煎檸檬雞胸排',
+                category: '主菜',
+                baseCost: 105,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'air_fryer'],
+                tags: ['high_protein', 'light', 'quick'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '雞胸肉', amount: 260, unit: 'g', aisle: '生鮮肉品', cost: 78 },
+                    { name: '檸檬', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '黑胡椒', amount: 1, unit: '小匙', aisle: '乾貨調味', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '黑胡椒 1/2小匙', '米酒 1大匙', '橄欖油 1大匙'],
+                prep: '雞胸肉若太厚可橫切對剖成兩片，用鹽、米酒、黑胡椒與蒜末抓醃 10 分鐘。',
+                steps: [
+                    { heat: '中火', text: '平底鍋放橄欖油燒熱，放入雞胸排煎約 3-4 分鐘至表面微金黃。' },
+                    { heat: '中小火', text: '翻面再煎約 3 分鐘至熟透（避免久煎變柴）。' },
+                    { heat: '擠汁上桌', text: '取出切塊，吃之前擠上新鮮檸檬汁提味。' }
+                ],
+                tip: '雞胸肉切薄一點並控制煎製時間，能保持鮮嫩不乾柴。'
+            },
+            {
+                id: 'e108',
+                name: '醬燒馬鈴薯燉雞腿',
+                category: '主菜',
+                baseCost: 130,
+                time: 28,
+                hasEgg: false,
+                appliances: ['stove', 'rice_cooker', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'zero_waste'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '切塊雞腿肉', amount: 260, unit: 'g', aisle: '生鮮肉品', cost: 92 },
+                    { name: '馬鈴薯', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 18 },
+                    { name: '紅蘿蔔', amount: 0.5, unit: '根', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '洋蔥', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['醬油 2大匙', '味醂或砂糖 1大匙', '米酒 1大匙', '水 200ml'],
+                prep: '馬鈴薯與紅蘿蔔切滾刀塊；洋蔥切絲；雞腿肉洗淨擦乾。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香洋蔥絲與雞腿肉至變色，加入馬鈴薯與紅蘿蔔翻炒。' },
+                    { heat: '中小火', text: '倒入醬油、味醂、米酒與水煮滾，轉小火蓋鍋燜煮約 15 分鐘至鬆軟入味。' },
+                    { heat: '大火', text: '開蓋稍微收汁即可盛盤，醬汁拌飯很香。' }
+                ],
+                tip: '馬鈴薯燉煮時偶爾輕晃鍋子，能讓醬汁更濃稠且不易黏底。'
+            },
+            {
+                id: 'e109',
+                name: '花椰菜炒雞柳',
+                category: '主菜',
+                baseCost: 115,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'high_protein', 'quick'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '雞胸肉或雞腿肉', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 75 },
+                    { name: '綠花椰菜', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 32 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['蠔油 1大匙', '醬油 1小匙', '米酒 1小匙', '水 3大匙'],
+                prep: '花椰菜切小朵先汆燙 1 分鐘撈起；雞肉切條略醃；蒜切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油爆香蒜末，放入雞柳炒至變色盛出。' },
+                    { heat: '中火', text: '放入汆燙過的花椰菜與少許水翻炒約 1 分鐘。' },
+                    { heat: '大火', text: '雞柳回鍋加蠔油、醬油與米酒快速拌炒均勻即起鍋。' }
+                ],
+                tip: '花椰菜先稍微燙過再炒，顏色會更翠綠且熟得快。'
+            },
+            {
+                id: 'e110',
+                name: '蒜香醬油炒蛋雞肉丁',
+                category: '主菜',
+                baseCost: 115,
+                time: 15,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'high_protein'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '去骨雞腿肉', amount: 200, unit: 'g', aisle: '生鮮肉品', cost: 72 },
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 6 },
+                    { name: '紅蘿蔔(可選)', amount: 20, unit: 'g', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '洋蔥(可選)', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 2 }
+                ],
+                seasonings: ['醬油 1大匙', '米酒 1小匙', '鹽 1/4小匙', '白胡椒粉 少許'],
+                prep: '雞肉切小丁；雞蛋打散加少許鹽；蒜切末、蔥切花。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油炒香蒜末與雞肉丁至熟透盛出。' },
+                    { heat: '中大火', text: '原鍋倒入蛋液炒至半熟，將雞肉丁倒回一起拌炒。' },
+                    { heat: '大火', text: '加醬油、米酒、白胡椒粉與蔥花炒勻即可起鍋。' }
+                ],
+                tip: '雞肉與蛋搭配營養均衡，當作便當菜或拌飯菜都很合適。'
+            },
+            {
+                id: 'e111',
+                name: '醬燒五花肉片杏鮑菇',
+                category: '主菜',
+                baseCost: 120,
+                time: 15,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'zero_waste'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬五花肉片', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 78 },
+                    { name: '杏鮑菇', amount: 2, unit: '根', aisle: '新鮮蔬菜', cost: 34 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['醬油 1.5大匙', '蠔油 1大匙', '米酒 1大匙', '砂糖 1/2小匙'],
+                prep: '杏鮑菇切滾刀塊；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油，放入豬五花肉片煎炒至出油微焦。' },
+                    { heat: '中火', text: '加入蒜末與杏鮑菇塊翻炒至菇類軟化出水。' },
+                    { heat: '大火', text: '倒入醬油、蠔油、米酒與糖快速拌炒收汁即可起鍋。' }
+                ],
+                tip: '豬五花逼出的油脂剛好用來炒香杏鮑菇，不用額外多放油。'
+            },
+            {
+                id: 'e112',
+                name: '蒜香炒豬肉絲甜椒',
+                category: '主菜',
+                baseCost: 115,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'kid_friendly'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬肉絲', amount: 200, unit: 'g', aisle: '生鮮肉品', cost: 68 },
+                    { name: '甜椒(紅或黃)', amount: 0.75, unit: '顆', aisle: '新鮮蔬菜', cost: 35 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['醬油 1大匙', '蠔油 1/2大匙', '米酒 1小匙', '白胡椒粉 少許'],
+                prep: '甜椒切絲；豬肉絲加少許醬油與米酒略醃；蒜切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油炒豬肉絲至變色盛出。' },
+                    { heat: '大火', text: '爆香蒜末，放入甜椒絲快炒約 40 秒保持脆甜。' },
+                    { heat: '大火', text: '肉絲回鍋加醬油、蠔油與白胡椒粉快速拌勻即起鍋。' }
+                ],
+                tip: '甜椒顏色亮麗且帶甜味，能讓家常炒肉絲看起來更豐富。'
+            },
+            {
+                id: 'e113',
+                name: '氣炸蜜汁豬肋排/小排',
+                category: '主菜',
+                baseCost: 145,
+                time: 22,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['kid_friendly', 'savory'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬小排或肋排', amount: 300, unit: 'g', aisle: '生鮮肉品', cost: 125 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '白芝麻', amount: 1, unit: '小匙', aisle: '乾貨調味', cost: 10 }
+                ],
+                seasonings: ['醬油 1.5大匙', '蜂蜜或砂糖 1大匙', '米酒 1大匙', '番茄醬 1大匙'],
+                prep: '豬小排洗淨擦乾，與醬油、蜂蜜/糖、米酒、番茄醬及蒜末抓勻醃 15 分鐘。',
+                steps: [
+                    { heat: '氣炸 180°C', text: '小排放入氣炸鍋，180 度氣炸約 12-14 分鐘至熟透。' },
+                    { heat: '氣炸 195°C', text: '翻面並刷上剩餘醬汁，195 度再炸 3-4 分鐘至表面微焦上色（注意蜂蜜易焦）。' },
+                    { heat: '撒芝麻', text: '取出撒上白芝麻即可享用。' }
+                ],
+                tip: '含糖或蜂蜜的醬汁最後幾分鐘再刷上，比較不容易烤焦發苦。'
+            },
+            {
+                id: 'e114',
+                name: '高麗菜炒肉末',
+                category: '主菜',
+                baseCost: 95,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'zero_waste'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬絞肉', amount: 150, unit: 'g', aisle: '生鮮肉品', cost: 52 },
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 23 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '紅蘿蔔(可選)', amount: 20, unit: 'g', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['醬油 1大匙', '米酒 1小匙', '鹽 1/4小匙', '白胡椒粉 少許'],
+                prep: '高麗菜切大片；紅蘿蔔切片；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香蒜末與豬絞肉至變色出油。' },
+                    { heat: '大火', text: '放入高麗菜與紅蘿蔔片大火快炒，加少許水燜約 40 秒。' },
+                    { heat: '大火', text: '加醬油、鹽與白胡椒粉拌炒均勻即可起鍋。' }
+                ],
+                tip: '絞肉熟得快且容易入味，搭配高麗菜非常下飯。'
+            },
+            {
+                id: 'e115',
+                name: '蔥爆豬肉片',
+                category: '主菜',
+                baseCost: 110,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'high_protein'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '梅花或里肌豬肉片', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 78 },
+                    { name: '青蔥', amount: 3, unit: '支', aisle: '新鮮蔬菜', cost: 16 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '薑絲', amount: 10, unit: 'g', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['醬油 1.5大匙', '米酒 1大匙', '砂糖 1/2小匙', '白胡椒粉 少許'],
+                prep: '青蔥切段（蔥白蔥綠分開）；蒜切末、薑切絲。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油炒豬肉片至變色盛出。' },
+                    { heat: '中火', text: '爆香薑絲、蒜末與蔥白段。' },
+                    { heat: '大火', text: '肉片回鍋加醬油、米酒、糖與白胡椒粉，最後放蔥綠拌炒 15 秒即起鍋。' }
+                ],
+                tip: '青蔥份量足一點，炒出來的香氣會更有層次。'
+            },
+            {
+                id: 'e116',
+                name: '洋蔥炒羊肉絲',
+                category: '主菜',
+                baseCost: 145,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'high_protein'],
+                meatType: 'lamb',
+                ingredients: [
+                    { name: '羊肉片或肉絲', amount: 240, unit: 'g', aisle: '生鮮肉品', cost: 115 },
+                    { name: '洋蔥', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 14 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['醬油 1大匙', '沙茶醬 1小匙(可選)', '米酒 1大匙', '黑胡椒 1/2小匙'],
+                prep: '洋蔥切絲；蒜切末；蔥切段。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油炒香蒜末與洋蔥絲至軟化微甜。' },
+                    { heat: '大火', text: '放入羊肉片快速翻炒至變色，加入醬油、沙茶醬、米酒與黑胡椒拌炒。' },
+                    { heat: '大火', text: '放入蔥段翻炒幾下即可起鍋。' }
+                ],
+                tip: '洋蔥的甜味能與羊肉互相襯托，快速拌炒即可起鍋。'
+            },
+            {
+                id: 'e117',
+                name: '蒜香炒蝦仁花椰菜',
+                category: '主菜',
+                baseCost: 135,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['high_protein', 'light', 'quick'],
+                meatType: 'seafood',
+                ingredients: [
+                    { name: '白蝦仁', amount: 180, unit: 'g', aisle: '生鮮肉品', cost: 85 },
+                    { name: '綠花椰菜', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 32 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '紅蘿蔔(可選)', amount: 20, unit: 'g', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['鹽 1/2小匙', '米酒 1小匙', '白胡椒粉 少許', '香油 少許'],
+                prep: '蝦仁去腸泥加米酒與少許鹽抓勻；花椰菜切小朵汆燙備用；蒜切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油炒香蒜末，放入蝦仁炒至變紅捲曲盛出。' },
+                    { heat: '中火', text: '放入花椰菜與紅蘿蔔片翻炒約 1 分鐘。' },
+                    { heat: '大火', text: '蝦仁回鍋加鹽、白胡椒粉與香油快速拌炒均勻即起鍋。' }
+                ],
+                tip: '蝦仁先炒好盛起，最後再回鍋拌一下，口感最彈牙。'
+            },
+            {
+                id: 'e118',
+                name: '醬燒鯛魚片佐洋蔥',
+                category: '主菜',
+                baseCost: 120,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick'],
+                meatType: 'seafood',
+                ingredients: [
+                    { name: '鯛魚片', amount: 240, unit: 'g', aisle: '生鮮肉品', cost: 92 },
+                    { name: '洋蔥', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 14 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '薑絲', amount: 10, unit: 'g', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['醬油 1.5大匙', '味醂 1大匙', '米酒 1大匙', '水 80ml'],
+                prep: '鯛魚片切適口塊並擦乾水分；洋蔥切絲；薑切絲、蔥切花。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香薑絲與洋蔥絲，倒入醬油、味醂、米酒與水煮滾。' },
+                    { heat: '中小火', text: '輕輕放入鯛魚片煮約 4-5 分鐘至魚肉熟透（避免頻繁翻動以免碎掉）。' },
+                    { heat: '關火', text: '撒上蔥花即可盛盤，醬汁鮮甜下飯。' }
+                ],
+                tip: '鯛魚片下鍋後以輕晃鍋子代替大力翻炒，魚塊會更完整。'
+            },
+            {
+                id: 'e119',
+                name: '蒜香炒小白菜',
+                category: '配菜',
+                baseCost: 35,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '小白菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '小白菜洗淨瀝乾；蒜頭拍碎或切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油爆香蒜末。' },
+                    { heat: '大火', text: '放入小白菜快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋，口感清甜。' }
+                ],
+                tip: '小白菜水分多且易熟，大火快炒即可保持翠綠。'
+            },
+            {
+                id: 'e120',
+                name: '涼拌菠菜芝麻香',
+                category: '配菜',
+                baseCost: 38,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '菠菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 26 },
+                    { name: '白芝麻', amount: 1, unit: '大匙', aisle: '乾貨調味', cost: 12 }
+                ],
+                seasonings: ['醬油或日式醬油 1大匙', '砂糖 1/2小匙', '香油 1小匙'],
+                prep: '菠菜洗淨；白芝麻可先乾炒出香氣或略壓碎。',
+                steps: [
+                    { heat: '中大火', text: '水滾後放入菠菜汆燙約 40-60 秒，撈起沖冷水或放涼後擠乾水分切段。' },
+                    { heat: '拌勻', text: '加入醬油、糖、香油與白芝麻拌勻即可上桌。' }
+                ],
+                tip: '菠菜汆燙後充分擠乾水分，醬汁才不會被水稀釋。'
+            },
+            {
+                id: 'e121',
+                name: '蒜香炒紅蘿蔔絲',
+                category: '配菜',
+                baseCost: 32,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'light', 'vegetarian', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '紅蘿蔔', amount: 1, unit: '根', aisle: '新鮮蔬菜', cost: 20 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 },
+                    { name: '青蔥(可選)', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '紅蘿蔔刨細絲或切細絲；蒜切末、蔥切花。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入紅蘿蔔絲翻炒約 2-3 分鐘至軟化出甜味。' },
+                    { heat: '中小火', text: '加少許水燜一下，加鹽與蔥花拌勻即可起鍋。' }
+                ],
+                tip: '紅蘿蔔用油炒過甜味會更明顯，也方便吸收營養。'
+            },
+            {
+                id: 'e122',
+                name: '氣炸蒜香玉米筍',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '帶殼玉米筍或去殼玉米筍', amount: 150, unit: 'g', aisle: '新鮮蔬菜', cost: 32 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['橄欖油或奶油 1小匙', '鹽或胡椒鹽 1/2小匙'],
+                prep: '玉米筍洗淨擦乾；蒜頭切末。',
+                steps: [
+                    { heat: '拌油', text: '玉米筍加入油與蒜末拌勻。' },
+                    { heat: '氣炸 180°C', text: '放入氣炸鍋 180 度氣炸約 6-8 分鐘至表面微焦熟軟。' },
+                    { heat: '調味', text: '取出撒上適量的鹽或胡椒鹽拌勻即可。' }
+                ],
+                tip: '玉米筍本身清甜，簡單調味就很好吃。'
+            },
+            {
+                id: 'e123',
+                name: '醬炒高麗菜香菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '鮮香菇', amount: 2, unit: '朵', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['鹽 1/2小匙', '醬油 1小匙(可選)', '食用油 1大匙', '水 2大匙'],
+                prep: '高麗菜切大片；香菇切片；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末與香菇片至出香氣。' },
+                    { heat: '大火', text: '放入高麗菜快炒並加水燜約 40 秒。' },
+                    { heat: '大火', text: '加鹽與少許醬油拌炒均勻即可起鍋。' }
+                ],
+                tip: '香菇能讓高麗菜增加一股自然的鮮香味。'
+            },
+            {
+                id: 'e124',
+                name: '涼拌海帶絲',
+                category: '配菜',
+                baseCost: 35,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '海帶絲', amount: 150, unit: 'g', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 5 },
+                    { name: '紅蘿蔔絲(可選)', amount: 15, unit: 'g', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['白醋或烏醋 1大匙', '砂糖 1小匙', '香油 1小匙', '醬油 1小匙'],
+                prep: '海帶絲洗淨可先汆燙 1 分鐘放涼瀝乾；蒜切末。',
+                steps: [
+                    { heat: '免開火', text: '將海帶絲、紅蘿蔔絲與蒜末放入碗中。' },
+                    { heat: '拌勻', text: '加入醋、糖、香油與醬油拌勻，冷藏一下更入味。' }
+                ],
+                tip: '海帶絲先燙過再放涼，吃起來會更軟Q不腥。'
+            },
+            {
+                id: 'e125',
+                name: '蒜香炒豆干絲',
+                category: '配菜',
+                baseCost: 40,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'vegetarian', 'quick'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '五香豆干', amount: 4, unit: '片', aisle: '蛋豆乳品', cost: 22 },
+                    { name: '青蔥或芹菜', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['醬油 1大匙', '蠔油或素蠔油 1/2大匙', '砂糖 1/2小匙', '白胡椒粉 少許'],
+                prep: '豆干切細絲；青蔥或芹菜切段；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入豆干絲炒約 2 分鐘至微香。' },
+                    { heat: '中大火', text: '加入醬油、蠔油、糖與少許水炒至醬汁收乾。' },
+                    { heat: '大火', text: '放入蔥段或芹菜段與白胡椒粉拌炒幾下即可起鍋。' }
+                ],
+                tip: '豆干切細一點比較容易入味，也適合當作便當配菜。'
+            },
+            {
+                id: 'e126',
+                name: '蛋炒飯家常版(蔥蛋/火腿/蔬菜)',
+                category: '主菜',
+                baseCost: 65,
+                time: 12,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '隔夜飯或冷飯', amount: 2, unit: '碗', aisle: '乾貨調味', cost: 20 },
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '青蔥', amount: 2, unit: '支', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '紅蘿蔔丁(可選)', amount: 30, unit: 'g', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['鹽 1/2小匙', '醬油 1小匙', '白胡椒粉 少許', '食用油 1.5大匙'],
+                prep: '冷飯先用手或湯匙撥散；雞蛋打散；青蔥切花（蔥白蔥綠分開）。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油，先倒入蛋液炒至半熟，再放入冷飯快速壓散翻炒。' },
+                    { heat: '中大火', text: '加入紅蘿蔔丁與蔥白翻炒至米粒鬆散有香氣。' },
+                    { heat: '大火', text: '加鹽、醬油、白胡椒粉與蔥綠拌炒均勻即可起鍋。' }
+                ],
+                tip: '冷飯先撥散再下鍋，炒出來的飯粒會比較粒粒分明。'
+            },
+            {
+                id: 'e127',
+                name: '醬燒雞腿排佐洋蔥',
+                category: '主菜',
+                baseCost: 130,
+                time: 20,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'high_protein'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '去骨雞腿排', amount: 2, unit: '片', aisle: '生鮮肉品', cost: 105 },
+                    { name: '洋蔥', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 14 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 11 }
+                ],
+                seasonings: ['醬油 1.5大匙', '味醂 1.5大匙', '米酒 1大匙', '黑胡椒 少許'],
+                prep: '雞腿排擦乾水分；洋蔥切絲；蒜切末。',
+                steps: [
+                    { heat: '中小火', text: '雞皮朝下放入鍋中慢煎約 6-7 分鐘出油至金黃，翻面煎約 3 分鐘。' },
+                    { heat: '中火', text: '放入洋蔥絲與蒜末炒軟，倒入醬油、味醂、米酒與黑胡椒煮滾收汁。' },
+                    { heat: '切塊上桌', text: '雞腿排取出切塊，淋上洋蔥醬汁即可享用。' }
+                ],
+                tip: '洋蔥吸收雞油與醬汁後會變得很軟甜，搭配雞排很合適。'
+            },
+            {
+                id: 'e128',
+                name: '蒜香炒四季豆肉末',
+                category: '主菜',
+                baseCost: 105,
+                time: 14,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬絞肉', amount: 140, unit: 'g', aisle: '生鮮肉品', cost: 50 },
+                    { name: '四季豆', amount: 180, unit: 'g', aisle: '新鮮蔬菜', cost: 38 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '辣椒(可選)', amount: 1, unit: '根', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['醬油 1大匙', '米酒 1小匙', '砂糖 1/2小匙', '白胡椒粉 少許'],
+                prep: '四季豆去頭尾與老絲切段；蒜與辣椒切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香蒜末、辣椒與豬絞肉至變色熟透，先盛出。' },
+                    { heat: '中小火', text: '原鍋放四季豆段煸炒約 3-4 分鐘至熟軟微皺。' },
+                    { heat: '大火', text: '絞肉回鍋加醬油、米酒、糖與白胡椒粉拌炒均勻即起鍋。' }
+                ],
+                tip: '四季豆一定要煸炒到熟透，加入絞肉後香氣會更足。'
+            },
+            {
+                id: 'e129',
+                name: '電鍋香菇蒸肉餅',
+                category: '主菜',
+                baseCost: 110,
+                time: 22,
+                hasEgg: false,
+                appliances: ['rice_cooker', 'stove'],
+                tags: ['kid_friendly', 'savory', 'high_protein'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬絞肉', amount: 250, unit: 'g', aisle: '生鮮肉品', cost: 80 },
+                    { name: '乾香菇或鮮香菇', amount: 3, unit: '朵', aisle: '新鮮蔬菜', cost: 18 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 7 },
+                    { name: '薑末', amount: 1, unit: '小匙', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['醬油 1.5大匙', '米酒 1大匙', '香油 1小匙', '太白粉 1小匙', '水 2大匙'],
+                prep: '香菇切小丁；蔥切花；將絞肉、香菇丁、蔥花、薑末與所有調味料拌勻並摔打幾下出黏性。',
+                steps: [
+                    { heat: '鋪平入鍋', text: '將肉餡鋪在淺盤中壓平（中間可略薄一點方便熟透）。' },
+                    { heat: '電鍋蒸煮', text: '電鍋外鍋放 0.8-1 杯水，放入肉盤蒸約 15-18 分鐘至熟透。' },
+                    { heat: '上桌', text: '取出即可食用，肉汁鮮甜非常下飯。' }
+                ],
+                tip: '肉餡加入少許水與太白粉拌勻，蒸出來的肉餅口感會更軟嫩多汁。'
+            },
+            {
+                id: 'e130',
+                name: '番茄炒蛋佐青江菜',
+                category: '配菜',
+                baseCost: 52,
+                time: 12,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'quick', 'vegetarian', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '牛番茄', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 19 },
+                    { name: '青江菜', amount: 0.5, unit: '把', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['番茄醬 1大匙', '砂糖 1小匙', '鹽 1/4小匙'],
+                prep: '番茄切塊；青江菜洗淨切段；雞蛋打散。',
+                steps: [
+                    { heat: '中大火', text: '炒蛋至半熟盛出；原鍋炒番茄塊與番茄醬、糖出汁。' },
+                    { heat: '中火', text: '放入青江菜翻炒至變軟，再把炒蛋倒回拌勻並加鹽調味即可。' }
+                ],
+                tip: '一盤就能吃到蛋、番茄與青菜，簡單快速又有營養。'
+            },
+            {
+                id: 'e131',
+                name: '蒜香炒空心菜',
+                category: '配菜',
+                baseCost: 35,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '空心菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '空心菜洗淨切段；蒜頭拍碎或切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油爆香蒜末。' },
+                    { heat: '大火', text: '放入空心菜快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋，避免久炒變黑。' }
+                ],
+                tip: '空心菜大火快炒並盡快起鍋，梗與葉才會脆綠好吃。'
+            },
+            {
+                id: 'e132',
+                name: '醬燒豆腐炒青菜',
+                category: '配菜',
+                baseCost: 45,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '板豆腐', amount: 0.5, unit: '盒', aisle: '蛋豆乳品', cost: 15 },
+                    { name: '小白菜或青江菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['醬油 1大匙', '鹽 1/4小匙', '食用油 1大匙', '水 3大匙'],
+                prep: '板豆腐切小塊；青菜洗淨切段；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油將豆腐塊煎至表面微金黃，放入蒜末炒香。' },
+                    { heat: '大火', text: '放入青菜與少許水快炒至菜葉變軟。' },
+                    { heat: '大火', text: '加醬油與少許鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '豆腐先煎出微香再合炒，口感會比直接拌炒更有層次。'
+            },
+            {
+                id: 'e133',
+                name: '涼拌小黃瓜芝麻香',
+                category: '配菜',
+                baseCost: 35,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'rice_cooker', 'air_fryer', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '小黃瓜', amount: 2, unit: '條', aisle: '新鮮蔬菜', cost: 23 },
+                    { name: '白芝麻', amount: 1, unit: '大匙', aisle: '乾貨調味', cost: 7 },
+                    { name: '蒜頭(可選)', amount: 1, unit: '瓣', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['白醋或果醋 1大匙', '砂糖 1小匙', '香油 1小匙', '鹽 1/4小匙'],
+                prep: '小黃瓜切片或切絲，可先用少許鹽抓勻靜置 5 分鐘去水。',
+                steps: [
+                    { heat: '免開火', text: '小黃瓜放入碗中，加入醋、糖、香油與鹽拌勻。' },
+                    { heat: '撒芝麻', text: '最後撒上白芝麻拌一下即可上桌，清爽開胃。' }
+                ],
+                tip: '白芝麻最後再拌入，能保留芝麻的香氣與口感。'
+            },
+            {
+                id: 'e134',
+                name: '氣炸蒜香花椰菜菇菇',
+                category: '配菜',
+                baseCost: 50,
+                time: 12,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '綠花椰菜', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 30 },
+                    { name: '鮮香菇或杏鮑菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['橄欖油 1大匙', '鹽 1/2小匙', '黑胡椒 少許'],
+                prep: '花椰菜切小朵；菇類切塊；蒜切末。',
+                steps: [
+                    { heat: '拌油', text: '將花椰菜、菇類與蒜末加入橄欖油拌勻。' },
+                    { heat: '氣炸 180°C', text: '放入氣炸鍋 180 度氣炸約 8-10 分鐘至熟軟微香。' },
+                    { heat: '調味', text: '取出加鹽與黑胡椒拌勻即可享用。' }
+                ],
+                tip: '花椰菜切小朵比較容易氣炸熟透，中途可翻動一次。'
+            },
+            {
+                id: 'e135',
+                name: '蔥花煎蛋佐番茄醬',
+                category: '配菜',
+                baseCost: 35,
+                time: 8,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '青蔥', amount: 2, unit: '支', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '番茄醬(沾醬用)', amount: 1, unit: '大匙', aisle: '乾貨調味', cost: 4 }
+                ],
+                seasonings: ['鹽 1/4小匙', '白胡椒粉 少許', '食用油 1大匙'],
+                prep: '青蔥切細花；雞蛋打散加鹽與白胡椒拌勻。',
+                steps: [
+                    { heat: '中火', text: '熱鍋放油，倒入蛋液與蔥花，轉中小火煎至底部定型。' },
+                    { heat: '中小火', text: '翻面再煎約 1 分鐘至兩面微金黃熟透，切塊後可搭配番茄醬食用。' }
+                ],
+                tip: '小朋友很喜歡的簡單蛋料理，火候控制中小火比較不會焦。'
+            },
+            {
+                id: 'e136',
+                name: '蒜香炒高麗菜玉米',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'light', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '甜玉米粒', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '高麗菜切大片；蒜頭切末。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油爆香蒜末，放入玉米粒略炒 30 秒。' },
+                    { heat: '大火', text: '放入高麗菜快炒並加少許水燜約 40 秒。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋，清甜爽脆。' }
+                ],
+                tip: '玉米粒增加甜味與口感，讓高麗菜吃起來更豐富。'
+            },
+            {
+                id: 'e137',
+                name: '涼拌洋蔥番茄沙拉',
+                category: '配菜',
+                baseCost: 38,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'rice_cooker', 'air_fryer', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '牛番茄', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '洋蔥', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '黑胡椒', amount: 1/2, unit: '小匙', aisle: '乾貨調味', cost: 6 }
+                ],
+                seasonings: ['橄欖油 1大匙', '檸檬汁或白醋 1大匙', '砂糖 1/2小匙', '鹽 1/4小匙'],
+                prep: '番茄切塊；洋蔥切細絲可先冰鎮 5 分鐘降辛辣度並瀝乾。',
+                steps: [
+                    { heat: '免開火', text: '將番茄塊與洋蔥絲放入碗中。' },
+                    { heat: '拌勻', text: '加入橄欖油、檸檬汁/醋、糖、鹽與黑胡椒輕輕拌勻即可。' }
+                ],
+                tip: '酸甜清爽的涼拌菜，搭配炸物或煎肉類很解膩。'
+            },
+            {
+                id: 'e138',
+                name: '醬燒杏鮑菇洋蔥',
+                category: '配菜',
+                baseCost: 45,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '杏鮑菇', amount: 2, unit: '根', aisle: '新鮮蔬菜', cost: 32 },
+                    { name: '洋蔥', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '蒜頭', amount: 1, unit: '瓣', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['醬油 1大匙', '蠔油或素蠔油 1/2大匙', '砂糖 1/2小匙', '黑胡椒 少許'],
+                prep: '杏鮑菇切滾刀塊；洋蔥切絲；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香蒜末與洋蔥絲，放入杏鮑菇塊煎炒至出水變軟。' },
+                    { heat: '中小火', text: '加入醬油、蠔油、糖與黑胡椒翻炒至醬汁收乾裹附即可起鍋。' }
+                ],
+                tip: '洋蔥甜味與杏鮑菇Q彈口感搭配在一起很下飯。'
+            },
+            {
+                id: 'e139',
+                name: '蒜香炒青江菜豆干',
+                category: '配菜',
+                baseCost: 45,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '青江菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '五香豆干', amount: 2, unit: '片', aisle: '蛋豆乳品', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['鹽 1/2小匙', '醬油 1小匙(可選)', '食用油 1大匙', '水 2大匙'],
+                prep: '豆干切薄片或絲；青江菜洗淨；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末與豆干片炒約 1 分鐘。' },
+                    { heat: '大火', text: '放入青江菜與少許水快炒至菜葉變軟。' },
+                    { heat: '大火', text: '加鹽與少許醬油拌炒均勻即可起鍋。' }
+                ],
+                tip: '加入豆干一起炒能增加蛋白質與飽足感。'
+            },
+            {
+                id: 'e140',
+                name: '氣炸地瓜片佐海鹽',
+                category: '配菜',
+                baseCost: 35,
+                time: 15,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['kid_friendly', 'vegetarian', 'light'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '地瓜', amount: 240, unit: 'g', aisle: '新鮮蔬菜', cost: 35 }
+                ],
+                seasonings: ['橄欖油 1小匙', '海鹽 少許'],
+                prep: '地瓜洗淨切約 0.5 公分厚片，可泡水 5 分鐘瀝乾並擦乾表面水分。',
+                steps: [
+                    { heat: '拌油', text: '地瓜片抹少許橄欖油。' },
+                    { heat: '氣炸 180°C', text: '放入氣炸鍋 180 度氣炸約 10-12 分鐘至熟軟微香，中途翻面一次。' },
+                    { heat: '調味', text: '取出撒上少許海鹽即可享用。' }
+                ],
+                tip: '地瓜片切厚一點吃起來會有綿密感，切薄一點則偏酥脆。'
+            },
+            {
+                id: 'e141',
+                name: '蒜香炒龍鬚菜香菇',
+                category: '配菜',
+                baseCost: 45,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'vegetarian', 'quick'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '龍鬚菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 28 },
+                    { name: '鮮香菇', amount: 2, unit: '朵', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '龍鬚菜摘去老梗洗淨；香菇切片；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末與香菇片至出香氣。' },
+                    { heat: '大火', text: '放入龍鬚菜快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '龍鬚菜熟得快，加鹽拌勻後盡快起鍋口感最佳。'
+            },
+            {
+                id: 'e142',
+                name: '涼拌豆腐皮/千張絲',
+                category: '配菜',
+                baseCost: 42,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot', 'microwave'],
+                tags: ['high_protein', 'light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '千張豆腐皮或生豆皮', amount: 120, unit: 'g', aisle: '蛋豆乳品', cost: 28 },
+                    { name: '小黃瓜或紅蘿蔔絲', amount: 50, unit: 'g', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['醬油 1大匙', '香油 1小匙', '白醋或烏醋 1小匙', '砂糖 1/2小匙'],
+                prep: '豆腐皮切細絲汆燙 30 秒放涼瀝乾；小黃瓜切絲；蒜切末。',
+                steps: [
+                    { heat: '免開火', text: '將豆腐皮絲、小黃瓜絲與蒜末放入碗中。' },
+                    { heat: '拌勻', text: '加入醬油、香油、醋與糖拌勻即可上桌。' }
+                ],
+                tip: '豆腐皮燙過放涼再拌，口感清爽有豆香。'
+            },
+            {
+                id: 'e143',
+                name: '蒜香炒大白菜',
+                category: '配菜',
+                baseCost: 35,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '大白菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['鹽 1/2小匙', '白胡椒粉 少許', '食用油 1大匙', '水 3大匙'],
+                prep: '大白菜洗淨切塊（菜梗與菜葉可略分）；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，先放白菜梗炒約 1 分鐘。' },
+                    { heat: '中小火', text: '放入白菜葉與少許水，蓋鍋燜煮約 3-4 分鐘至軟透出水。' },
+                    { heat: '大火', text: '開蓋加鹽與少許白胡椒拌炒均勻即可起鍋。' }
+                ],
+                tip: '大白菜燜煮後會出甜汁，搭配白飯很順口。'
+            },
+            {
+                id: 'e144',
+                name: '蛋炒飯蝦仁版',
+                category: '主菜',
+                baseCost: 105,
+                time: 14,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'high_protein'],
+                meatType: 'seafood',
+                ingredients: [
+                    { name: '白蝦仁', amount: 140, unit: 'g', aisle: '生鮮肉品', cost: 62 },
+                    { name: '隔夜飯或冷飯', amount: 2, unit: '碗', aisle: '乾貨調味', cost: 18 },
+                    { name: '雞蛋', amount: 2, unit: '顆', aisle: '蛋豆乳品', cost: 14 },
+                    { name: '青蔥', amount: 2, unit: '支', aisle: '新鮮蔬菜', cost: 11 }
+                ],
+                seasonings: ['鹽 1/2小匙', '醬油 1小匙', '米酒 1小匙', '白胡椒粉 少許'],
+                prep: '蝦仁去腸泥加米酒與少許鹽抓勻；冷飯撥散；雞蛋打散；蔥切花。',
+                steps: [
+                    { heat: '中大火', text: '鍋中放油炒蝦仁至變紅盛出，接著倒入蛋液炒至半熟。' },
+                    { heat: '中大火', text: '放入冷飯快速翻炒散開，再把蝦仁倒回一起炒勻。' },
+                    { heat: '大火', text: '加鹽、醬油、白胡椒粉與蔥花拌炒均勻即可起鍋。' }
+                ],
+                tip: '蝦仁先炒好再回鍋，能保持彈牙口感不會過老。'
+            },
+            {
+                id: 'e145',
+                name: '蒜香炒牛肉片青江菜',
+                category: '主菜',
+                baseCost: 145,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'quick', 'high_protein'],
+                meatType: 'beef',
+                ingredients: [
+                    { name: '牛肉片', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 112 },
+                    { name: '青江菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 23 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['醬油 1.5大匙', '蠔油 1/2大匙', '米酒 1小匙', '太白粉 1小匙'],
+                prep: '牛肉片加醬油、米酒與太白粉抓勻；青江菜洗淨；蒜切末。',
+                steps: [
+                    { heat: '大火', text: '熱鍋下油炒牛肉片至 7 分熟盛出。' },
+                    { heat: '大火', text: '爆香蒜末，放入青江菜快炒至菜葉變軟。' },
+                    { heat: '大火', text: '牛肉回鍋加醬油與蠔油快速翻炒均勻即起鍋。' }
+                ],
+                tip: '牛肉快炒盛起再回鍋，肉質會比較軟嫩。'
+            },
+            {
+                id: 'e146',
+                name: '醬燒雞腿肉炒高麗菜',
+                category: '主菜',
+                baseCost: 115,
+                time: 15,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'zero_waste'],
+                meatType: 'chicken',
+                ingredients: [
+                    { name: '去骨雞腿肉', amount: 220, unit: 'g', aisle: '生鮮肉品', cost: 78 },
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '紅蘿蔔(可選)', amount: 15, unit: 'g', aisle: '新鮮蔬菜', cost: 5 }
+                ],
+                seasonings: ['醬油 1.5大匙', '米酒 1小匙', '鹽 1/4小匙', '白胡椒粉 少許'],
+                prep: '雞腿肉切小塊；高麗菜手撕大片；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放少許油炒香蒜末與雞肉塊至熟透盛出。' },
+                    { heat: '大火', text: '放入高麗菜與紅蘿蔔片快炒，加少許水燜約 40 秒。' },
+                    { heat: '大火', text: '雞肉回鍋加醬油、米酒、鹽與白胡椒粉拌炒均勻即可起鍋。' }
+                ],
+                tip: '雞腿肉搭配高麗菜，一份就能同時吃到肉與蔬菜。'
+            },
+            {
+                id: 'e147',
+                name: '蒜香炒豬肉絲高麗菜',
+                category: '主菜',
+                baseCost: 105,
+                time: 13,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'savory', 'quick', 'zero_waste'],
+                meatType: 'pork',
+                ingredients: [
+                    { name: '豬肉絲', amount: 180, unit: 'g', aisle: '生鮮肉品', cost: 65 },
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '蒜頭', amount: 3, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '青蔥(可選)', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['醬油 1大匙', '米酒 1小匙', '鹽 1/4小匙', '白胡椒粉 少許'],
+                prep: '高麗菜切大片；蒜切末、蔥切段。',
+                steps: [
+                    { heat: '中大火', text: '熱鍋下油炒豬肉絲至變色盛出。' },
+                    { heat: '大火', text: '爆香蒜末，放入高麗菜快炒並加少許水燜約 40 秒。' },
+                    { heat: '大火', text: '肉絲回鍋加醬油、米酒、鹽、白胡椒粉與蔥段拌炒均勻即起鍋。' }
+                ],
+                tip: '簡單家常的快炒菜色，搭配白飯很剛好。'
+            },
+            {
+                id: 'e148',
+                name: '涼拌黑木耳薑絲',
+                category: '配菜',
+                baseCost: 38,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '黑木耳', amount: 120, unit: 'g', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '嫩薑', amount: 15, unit: 'g', aisle: '新鮮蔬菜', cost: 7 },
+                    { name: '蒜頭(可選)', amount: 1, unit: '瓣', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['白醋或烏醋 1.5大匙', '砂糖 1小匙', '香油 1小匙', '鹽 1/4小匙'],
+                prep: '黑木耳洗淨去蒂切細絲或小塊；嫩薑切細絲。',
+                steps: [
+                    { heat: '中火', text: '水滾後放入黑木耳煮約 1-2 分鐘至熟透，撈起沖冷水或放涼瀝乾。' },
+                    { heat: '拌勻', text: '加入薑絲、蒜末、醋、糖、香油與鹽拌勻，冷藏後風味更佳。' }
+                ],
+                tip: '黑木耳口感脆爽，加一點薑絲與醋吃起來很清爽。'
+            },
+            {
+                id: 'e149',
+                name: '蒜香炒青江菜菇菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '青江菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 24 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 11 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '青江菜洗淨；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香出水。' },
+                    { heat: '大火', text: '放入青江菜與少許水快炒至菜葉變軟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '菇類出水後能讓青菜更滑順，少放油也很香。'
+            },
+            {
+                id: 'e150',
+                name: '氣炸蒜香櫛瓜菇菇',
+                category: '配菜',
+                baseCost: 52,
+                time: 12,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '櫛瓜', amount: 0.75, unit: '條', aisle: '新鮮蔬菜', cost: 32 },
+                    { name: '杏鮑菇或洋菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 12 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['橄欖油 1大匙', '鹽 1/2小匙', '黑胡椒 少許'],
+                prep: '櫛瓜切片；菇類切塊；蒜切末。',
+                steps: [
+                    { heat: '拌油', text: '櫛瓜、菇類與蒜末加入橄欖油拌勻。' },
+                    { heat: '氣炸 180°C', text: '放入氣炸鍋 180 度氣炸約 8-10 分鐘至熟軟微香。' },
+                    { heat: '調味', text: '取出加鹽與黑胡椒拌勻即可享用。' }
+                ],
+                tip: '兩種食材切的大小差不多，氣炸熟度會比較均勻。'
+            },
+            {
+                id: 'e151',
+                name: '番茄炒蛋佐洋蔥',
+                category: '配菜',
+                baseCost: 48,
+                time: 11,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'quick', 'vegetarian', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '牛番茄', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 18 },
+                    { name: '洋蔥', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 9 }
+                ],
+                seasonings: ['番茄醬 1大匙', '砂糖 1小匙', '鹽 1/4小匙'],
+                prep: '番茄切塊；洋蔥切絲；雞蛋打散。',
+                steps: [
+                    { heat: '中大火', text: '炒蛋至半熟盛出；原鍋炒香洋蔥絲與番茄塊，加番茄醬與糖煮出茄汁。' },
+                    { heat: '中小火', text: '蛋回鍋拌勻，加鹽調味即可起鍋。' }
+                ],
+                tip: '洋蔥先炒軟再加番茄，酸甜味會更有層次。'
+            },
+            {
+                id: 'e152',
+                name: '蒜香炒菠菜菇菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '菠菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '菠菜去根洗淨；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香。' },
+                    { heat: '大火', text: '放入菠菜快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '菠菜與菇類都容易熟，大火快炒調味後就起鍋。'
+            },
+            {
+                id: 'e153',
+                name: '涼拌小黃瓜紅蘿蔔絲',
+                category: '配菜',
+                baseCost: 36,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'rice_cooker', 'air_fryer', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '小黃瓜', amount: 1.5, unit: '條', aisle: '新鮮蔬菜', cost: 20 },
+                    { name: '紅蘿蔔', amount: 0.5, unit: '根', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭(可選)', amount: 1, unit: '瓣', aisle: '新鮮蔬菜', cost: 6 }
+                ],
+                seasonings: ['白醋或果醋 1大匙', '砂糖 1小匙', '香油 1小匙', '鹽 1/4小匙'],
+                prep: '小黃瓜與紅蘿蔔刨細絲或切細絲，可先用少許鹽抓勻靜置 5 分鐘去水。',
+                steps: [
+                    { heat: '免開火', text: '將小黃瓜絲、紅蘿蔔絲與蒜末放入碗中。' },
+                    { heat: '拌勻', text: '加入醋、糖、香油與鹽拌勻即可享用。' }
+                ],
+                tip: '紅白綠配色好看，吃起來爽脆開胃。'
+            },
+            {
+                id: 'e154',
+                name: '醬燒豆干炒甜椒',
+                category: '配菜',
+                baseCost: 45,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'vegetarian', 'quick'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '五香豆干', amount: 3, unit: '片', aisle: '蛋豆乳品', cost: 18 },
+                    { name: '甜椒(紅或黃)', amount: 0.5, unit: '顆', aisle: '新鮮蔬菜', cost: 20 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['醬油 1大匙', '蠔油或素蠔油 1/2大匙', '砂糖 1/2小匙', '黑胡椒 少許'],
+                prep: '豆干切條或片；甜椒切條；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入豆干炒約 1-2 分鐘至微香。' },
+                    { heat: '大火', text: '放入甜椒條快速翻炒約 40 秒。' },
+                    { heat: '大火', text: '加醬油、蠔油、糖與黑胡椒拌炒均勻即可起鍋。' }
+                ],
+                tip: '甜椒最後再放快炒，能保持清脆口感與鮮豔色澤。'
+            },
+            {
+                id: 'e155',
+                name: '蒜香炒地瓜葉菇菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '地瓜葉', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '地瓜葉挑去老梗洗淨；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香。' },
+                    { heat: '大火', text: '放入地瓜葉快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '地瓜葉炒熟後盡快起鍋，口感會比較嫩。'
+            },
+            {
+                id: 'e156',
+                name: '氣炸蒜香馬鈴薯塊',
+                category: '配菜',
+                baseCost: 35,
+                time: 16,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['kid_friendly', 'vegetarian', 'quick'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '馬鈴薯', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['橄欖油 1大匙', '鹽或椒鹽 1/2小匙', '黑胡椒 少許'],
+                prep: '馬鈴薯削皮切滾刀塊，泡水 5 分鐘洗去多餘澱粉並擦乾水分；蒜切末。',
+                steps: [
+                    { heat: '拌油', text: '馬鈴薯塊加入橄欖油、黑胡椒與蒜末拌勻。' },
+                    { heat: '氣炸 185°C', text: '放入氣炸鍋 185 度氣炸約 12-15 分鐘至外微酥內綿密，中途翻面。' },
+                    { heat: '調味', text: '取出撒上適量的鹽或椒鹽拌勻即可。' }
+                ],
+                tip: '擦乾水分再拌油氣炸，表面比較容易炸出微酥口感。'
+            },
+            {
+                id: 'e157',
+                name: '蔥花煎蛋佐洋蔥絲',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'quick', 'vegetarian', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '洋蔥', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 9 },
+                    { name: '青蔥', amount: 2, unit: '支', aisle: '新鮮蔬菜', cost: 12 }
+                ],
+                seasonings: ['鹽 1/3小匙', '白胡椒粉 少許', '食用油 1大匙'],
+                prep: '洋蔥切細絲；青蔥切細花；雞蛋打散加鹽與白胡椒。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油炒香洋蔥絲至軟化，加入蔥花略炒。' },
+                    { heat: '中小火', text: '倒入蛋液轉中小火煎至底部定型，翻面再煎約 1 分鐘至熟透即可。' }
+                ],
+                tip: '洋蔥先炒軟再倒蛋液，吃起來會有淡淡甜香。'
+            },
+            {
+                id: 'e158',
+                name: '蒜香炒油菜菇菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '油菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '油菜洗淨切段；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香。' },
+                    { heat: '大火', text: '放入油菜與少許水快炒至菜葉變軟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '油菜快速翻炒調味後就起鍋，能保持口感。'
+            },
+            {
+                id: 'e159',
+                name: '涼拌海帶芽豆腐',
+                category: '配菜',
+                baseCost: 38,
+                time: 8,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '嫩豆腐或板豆腐', amount: 0.5, unit: '盒', aisle: '蛋豆乳品', cost: 12 },
+                    { name: '乾燥海帶芽', amount: 1, unit: '大匙', aisle: '乾貨調味', cost: 10 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '白芝麻(可選)', amount: 1, unit: '小匙', aisle: '乾貨調味', cost: 8 }
+                ],
+                seasonings: ['醬油或日式醬油 1大匙', '香油 1小匙', '砂糖 1/2小匙'],
+                prep: '海帶芽泡水擠乾；豆腐切小塊；蔥切花。',
+                steps: [
+                    { heat: '免開火', text: '將豆腐塊、海帶芽與蔥花放入碗中。' },
+                    { heat: '拌勻', text: '淋上醬油、香油與糖輕輕拌勻，撒上白芝麻即可。' }
+                ],
+                tip: '豆腐先稍微瀝去多餘水分，拌起來比較不會出水太多。'
+            },
+            {
+                id: 'e160',
+                name: '醬燒高麗菜豆干',
+                category: '配菜',
+                baseCost: 45,
+                time: 12,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '高麗菜', amount: 0.25, unit: '顆', aisle: '新鮮蔬菜', cost: 22 },
+                    { name: '五香豆干', amount: 2, unit: '片', aisle: '蛋豆乳品', cost: 13 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['鹽 1/2小匙', '醬油 1小匙(可選)', '食用油 1大匙', '水 2大匙'],
+                prep: '高麗菜切大片；豆干切薄片；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末與豆干片炒約 1 分鐘。' },
+                    { heat: '大火', text: '放入高麗菜快炒並加少許水燜約 40 秒。' },
+                    { heat: '大火', text: '加鹽與少許醬油拌炒均勻即可起鍋。' }
+                ],
+                tip: '高麗菜與豆干搭配，簡單家常又耐吃。'
+            },
+            {
+                id: 'e161',
+                name: '蒜香炒豆苗菇菇',
+                category: '配菜',
+                baseCost: 45,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '豆苗', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 28 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '豆苗洗淨瀝乾；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香。' },
+                    { heat: '大火', text: '放入豆苗快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '豆苗炒熟很快，看到葉片轉翠綠即可起鍋。'
+            },
+            {
+                id: 'e162',
+                name: '氣炸蒜香杏鮑菇塊',
+                category: '配菜',
+                baseCost: 45,
+                time: 12,
+                hasEgg: false,
+                appliances: ['air_fryer'],
+                tags: ['quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '杏鮑菇', amount: 2, unit: '根', aisle: '新鮮蔬菜', cost: 35 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 10 }
+                ],
+                seasonings: ['橄欖油 1大匙', '胡椒鹽 1/2小匙', '黑胡椒 少許'],
+                prep: '杏鮑菇切滾刀塊；蒜切末。',
+                steps: [
+                    { heat: '拌油', text: '杏鮑菇塊加入橄欖油、黑胡椒與蒜末拌勻。' },
+                    { heat: '氣炸 180°C', text: '放入氣炸鍋 180 度氣炸約 8-10 分鐘至熟軟微香，中途翻面。' },
+                    { heat: '調味', text: '取出撒上適量的胡椒鹽拌勻即可享用。' }
+                ],
+                tip: '起鍋後再撒胡椒鹽，比較不會讓杏鮑菇提前出水。'
+            },
+            {
+                id: 'e163',
+                name: '番茄炒蛋佐紅蘿蔔',
+                category: '配菜',
+                baseCost: 45,
+                time: 11,
+                hasEgg: true,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['kid_friendly', 'quick', 'vegetarian', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '雞蛋', amount: 3, unit: '顆', aisle: '蛋豆乳品', cost: 21 },
+                    { name: '牛番茄', amount: 1.5, unit: '顆', aisle: '新鮮蔬菜', cost: 16 },
+                    { name: '紅蘿蔔', amount: 30, unit: 'g', aisle: '新鮮蔬菜', cost: 8 }
+                ],
+                seasonings: ['番茄醬 1大匙', '砂糖 1小匙', '鹽 1/4小匙'],
+                prep: '番茄切塊；紅蘿蔔切薄片或細絲；雞蛋打散。',
+                steps: [
+                    { heat: '中大火', text: '炒蛋至半熟盛出；原鍋炒香紅蘿蔔與番茄塊，加番茄醬與糖煮出茄汁。' },
+                    { heat: '中小火', text: '蛋回鍋拌勻，加鹽調味即可起鍋。' }
+                ],
+                tip: '紅蘿蔔先炒出甜味再加番茄，酸甜口感會更柔和。'
+            },
+            {
+                id: 'e164',
+                name: '蒜香炒小白菜菇菇',
+                category: '配菜',
+                baseCost: 42,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '小白菜', amount: 1, unit: '把', aisle: '新鮮蔬菜', cost: 25 },
+                    { name: '金針菇或鮮香菇', amount: 80, unit: 'g', aisle: '新鮮蔬菜', cost: 10 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['鹽 1/2小匙', '食用油 1大匙', '水 2大匙'],
+                prep: '小白菜洗淨；菇類處理好；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香。' },
+                    { heat: '大火', text: '放入小白菜快速翻炒，加少許水助熟。' },
+                    { heat: '大火', text: '加鹽拌炒均勻即可起鍋。' }
+                ],
+                tip: '小白菜快速翻炒調味後就起鍋，保持清甜脆嫩。'
+            },
+            {
+                id: 'e165',
+                name: '涼拌豆腐佐蒜香醬油',
+                category: '配菜',
+                baseCost: 35,
+                time: 6,
+                hasEgg: false,
+                appliances: ['stove', 'rice_cooker', 'air_fryer', 'electric_pot', 'microwave'],
+                tags: ['light', 'quick', 'vegetarian', 'kid_friendly'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '嫩豆腐或芙蓉豆腐', amount: 1, unit: '盒', aisle: '蛋豆乳品', cost: 20 },
+                    { name: '青蔥', amount: 1, unit: '支', aisle: '新鮮蔬菜', cost: 8 },
+                    { name: '蒜頭', amount: 1, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['醬油或醬油膏 1.5大匙', '香油 1/2小匙', '砂糖 1/2小匙'],
+                prep: '豆腐瀝乾切塊擺盤；蒜切末、蔥切花。',
+                steps: [
+                    { heat: '免開火', text: '將醬油、蒜末、糖與香油拌勻成醬汁。' },
+                    { heat: '淋醬上桌', text: '豆腐淋上醬汁並撒上蔥花即可享用。' }
+                ],
+                tip: '簡單快速的涼拌小菜，適合搭配重口味主菜。'
+            },
+            {
+                id: 'e166',
+                name: '醬燒甜椒炒菇菇',
+                category: '配菜',
+                baseCost: 48,
+                time: 10,
+                hasEgg: false,
+                appliances: ['stove', 'electric_pot'],
+                tags: ['savory', 'vegetarian', 'quick', 'zero_waste'],
+                meatType: 'veg',
+                ingredients: [
+                    { name: '甜椒(紅或黃)', amount: 0.75, unit: '顆', aisle: '新鮮蔬菜', cost: 28 },
+                    { name: '杏鮑菇或鮮香菇', amount: 100, unit: 'g', aisle: '新鮮蔬菜', cost: 13 },
+                    { name: '蒜頭', amount: 2, unit: '瓣', aisle: '新鮮蔬菜', cost: 7 }
+                ],
+                seasonings: ['醬油 1大匙', '蠔油或素蠔油 1/2大匙', '砂糖 1/2小匙', '黑胡椒 少許'],
+                prep: '甜椒切條；菇類切片或切塊；蒜切末。',
+                steps: [
+                    { heat: '中火', text: '鍋中放油爆香蒜末，放入菇類炒香出水。' },
+                    { heat: '大火', text: '放入甜椒條快速翻炒約 40 秒。' },
+                    { heat: '大火', text: '加醬油、蠔油、糖與黑胡椒拌炒均勻即可起鍋。' }
+                ],
+                tip: '甜椒最後再放快炒，能保持清脆口感與鮮豔色澤。'
             }
         ];
 
@@ -4772,8 +6360,16 @@
             const currentRecipe = list[itemIdx];
             if (!currentRecipe) return;
 
-            const mustKeepEgg = appState.eggRule === 'must' && (currentRecipe.isDesignatedEgg || currentRecipe.hasEgg);
-            const mustKeepMeat = appState.meatRule === 'must' && (currentRecipe.isDesignatedMeat || isMeatRecipe(currentRecipe));
+            const otherItemsInDay = [...currentDay.dishes, ...currentDay.soups].filter((_, i) => {
+                const sameType = (type === 'dishes' && i < currentDay.dishes.length) || (type === 'soups' && i >= currentDay.dishes.length);
+                const actualIdx = type === 'dishes' ? i : i - currentDay.dishes.length;
+                return !(sameType && actualIdx === itemIdx);
+            });
+            const hasOtherEggInDay = otherItemsInDay.some(item => item.hasEgg);
+            const hasOtherMeatInDay = otherItemsInDay.some(item => isMeatRecipe(item));
+
+            const mustKeepEgg = appState.eggRule === 'must' && !!currentRecipe.isDesignatedEgg && !hasOtherEggInDay;
+            const mustKeepMeat = appState.meatRule === 'must' && !!currentRecipe.isDesignatedMeat && !hasOtherMeatInDay;
             let candidates = getFilteredRecipes(currentRecipe.category, {
                 requireEgg: mustKeepEgg,
                 requireMeat: mustKeepMeat
@@ -4787,8 +6383,8 @@
             const nextRecipe = candidates[Math.floor(Math.random() * candidates.length)];
             list[itemIdx] = {
                 ...nextRecipe,
-                isDesignatedEgg: nextRecipe.hasEgg,
-                isDesignatedMeat: isMeatRecipe(nextRecipe)
+                isDesignatedEgg: mustKeepEgg ? !!nextRecipe.hasEgg : false,
+                isDesignatedMeat: mustKeepMeat ? isMeatRecipe(nextRecipe) : false
             };
 
             refreshPlanSummaryAndShopping();
@@ -4863,8 +6459,16 @@
             // 取得候選食譜
             let candidates = [];
             if (categoryFilter === 'matching') {
-                const mustKeepEgg = appState.eggRule === 'must' && (currentRecipe.isDesignatedEgg || currentRecipe.hasEgg);
-                const mustKeepMeat = appState.meatRule === 'must' && (currentRecipe.isDesignatedMeat || isMeatRecipe(currentRecipe));
+                const otherItemsInDay = [...currentDay.dishes, ...currentDay.soups].filter((_, i) => {
+                    const sameType = (type === 'dishes' && i < currentDay.dishes.length) || (type === 'soups' && i >= currentDay.dishes.length);
+                    const actualIdx = type === 'dishes' ? i : i - currentDay.dishes.length;
+                    return !(sameType && actualIdx === itemIdx);
+                });
+                const hasOtherEggInDay = otherItemsInDay.some(item => item.hasEgg);
+                const hasOtherMeatInDay = otherItemsInDay.some(item => isMeatRecipe(item));
+
+                const mustKeepEgg = appState.eggRule === 'must' && !!currentRecipe.isDesignatedEgg && !hasOtherEggInDay;
+                const mustKeepMeat = appState.meatRule === 'must' && !!currentRecipe.isDesignatedMeat && !hasOtherMeatInDay;
                 candidates = getFilteredRecipes(currentRecipe.category, {
                     requireEgg: mustKeepEgg,
                     requireMeat: mustKeepMeat
@@ -4945,8 +6549,8 @@
             const list = type === 'dishes' ? currentDay.dishes : currentDay.soups;
             list[itemIdx] = {
                 ...chosen,
-                isDesignatedEgg: chosen.hasEgg,
-                isDesignatedMeat: isMeatRecipe(chosen)
+                isDesignatedEgg: appState.eggRule === 'must' && !!chosen.hasEgg,
+                isDesignatedMeat: appState.meatRule === 'must' && isMeatRecipe(chosen)
             };
 
             closeDishPickerModal();
@@ -5312,6 +6916,46 @@
             setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
+        }
+
+        // 動態產生 PWA Manifest（需在 HTTPS 網址開啟才完整支援安裝）
+        (function setupPwaManifest() {
+            const link = document.getElementById('pwaManifestLink');
+            if (!link) return;
+            const manifest = {
+                name: '台味智慧買菜與菜單規劃助手',
+                short_name: '台味買菜助手',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#FAF8F5',
+                theme_color: '#2D6A4F',
+                icons: [
+                    {
+                        src: 'https://placehold.co/192x192/2D6A4F/FFFFFF?text=Meal',
+                        sizes: '192x192',
+                        type: 'image/png'
+                    },
+                    {
+                        src: 'https://placehold.co/512x512/2D6A4F/FFFFFF?text=Meal',
+                        sizes: '512x512',
+                        type: 'image/png'
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            link.href = URL.createObjectURL(blob);
+        })();
+
+        function showHomeScreenGuide() {
+            const isHttps = location.protocol === 'https:';
+            const isEmbedded = window.self !== window.top;
+            let tip = '請先將網頁上傳成 https:// 網址，再用手機瀏覽器開啟（iPhone Safari 按「分享」→「加入主畫面」；Android Chrome 按右上角「⋮」→「加到主畫面」）。';
+            if (isEmbedded) {
+                tip = '目前處於內嵌框架中，建議直接打開獨立網頁網址後，再按瀏覽器選單加入主畫面。';
+            } else if (!isHttps) {
+                tip = '目前不是 HTTPS 網址（例如本機檔案），部分手機 Chrome 會隱藏安裝選項；放上免費靜態空間取得 https:// 網址後會更順利。';
+            }
+            showToast(tip);
         }
     </script>
 </body>
