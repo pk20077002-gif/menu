@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#2D6A4F">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="台味買菜助手">
+    <meta name="apple-mobile-web-app-title" content="美日菜單">
     <link rel="manifest" id="pwaManifestLink">
-    <title>台味智慧買菜與菜單規劃助手</title>
+    <title>美日菜單</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts Noto Sans TC -->
@@ -82,11 +82,14 @@
                     <i class="fa-solid fa-basket-shopping"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-stone-800 tracking-tight">台味智慧買菜與菜單規劃</h1>
+                    <h1 class="text-lg sm:text-xl font-bold text-stone-800 tracking-tight">美日菜單</h1>
                     <p class="text-xs text-stone-500 hidden sm:block">依預算、採買通路與廚具條件，自動幫您精算三餐與採買清單</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
+                <button onclick="openSaveGuideModal()" class="text-xs sm:text-sm text-terracotta-700 bg-terracotta-50 hover:bg-terracotta-100 border border-terracotta-200/80 px-3 py-1.5 rounded-lg transition font-semibold">
+                    <i class="fa-solid fa-floppy-disk mr-1"></i>怎麼存？
+                </button>
                 <button onclick="showHomeScreenGuide()" class="text-xs sm:text-sm text-sage-700 bg-sage-50 hover:bg-sage-100 border border-sage-200/80 px-3 py-1.5 rounded-lg transition">
                     <i class="fa-solid fa-mobile-screen-button mr-1"></i>加到主畫面說明
                 </button>
@@ -289,15 +292,28 @@
                     </div>
                     <div class="pt-1">
                         <label class="block text-xs font-semibold text-stone-600 mb-1">手邊現有食材 / 忌口備註 (選填)</label>
-                        <input type="text" id="customNotesInput" placeholder="例如：冰箱還有半顆高麗菜、不吃香菜、不吃辣..." 
-                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs focus:border-sage-600 focus:bg-white focus:outline-none">
+                        <input type="text" id="customNotesInput" placeholder="例如：家裡有蛋和洋蔥、不吃香菜"
+                            class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm focus:border-sage-600 focus:bg-white focus:outline-none">
                     </div>
-                </div>
 
-                <!-- 生成按鈕 -->
-                <button onclick="generateMealPlan()" class="w-full py-3.5 px-4 bg-sage-600 hover:bg-sage-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-sage-600/20 transition flex items-center justify-center gap-2 text-base">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> 生成專屬菜單與採買清單
-                </button>
+                    <!-- 生成按鈕 -->
+                    <div class="space-y-2">
+                        <button onclick="generateMealPlan()" class="w-full py-3.5 px-4 bg-sage-600 hover:bg-sage-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-sage-600/20 transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 生成專屬菜單與採買清單
+                        </button>
+                        <button type="button" onclick="saveCurrentWeekPlan()" class="w-full py-2.5 px-4 bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-800 border border-terracotta-300 font-bold rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-bookmark"></i> 儲存這一周菜單
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="exportBackupFile()" class="py-2 px-3 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-semibold rounded-xl transition flex items-center justify-center gap-1.5 text-xs">
+                                <i class="fa-solid fa-download text-sage-600"></i> 下載備份檔
+                            </button>
+                            <button type="button" onclick="triggerImportBackupFile()" class="py-2 px-3 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-semibold rounded-xl transition flex items-center justify-center gap-1.5 text-xs">
+                                <i class="fa-solid fa-upload text-terracotta-600"></i> 匯入備份檔
+                            </button>
+                            <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" onchange="handleImportBackupFile(event)">
+                        </div>
+                    </div>
             </aside>
 
             <!-- 右側：結果展示區 (8 欄) -->
@@ -353,6 +369,10 @@
                     <button onclick="switchTab('recipes')" id="tab-recipes" class="py-4 px-2 text-sm text-stone-500 hover:text-stone-800 whitespace-nowrap flex items-center gap-2 transition">
                         <i class="fa-solid fa-book-open"></i> 全部食譜與教學
                     </button>
+                    <button onclick="switchTab('saved')" id="tab-saved" class="py-4 px-2 text-sm text-stone-500 hover:text-stone-800 whitespace-nowrap flex items-center gap-2 transition">
+                        <i class="fa-solid fa-bookmark"></i> 已存菜單
+                        <span id="savedPlansCountBadge" class="bg-stone-100 text-stone-600 text-xs px-2 py-0.5 rounded-full font-semibold">0</span>
+                    </button>
                 </div>
 
                 <!-- 分頁內容 1：每日菜單總覽 -->
@@ -390,98 +410,27 @@
                     </div>
                 </div>
 
-            </section>
-        </div>
-    </main>
-
-    <!-- 食譜與烹飪教學彈出視窗 (Modal) -->
-    <div id="recipeModal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
-            <!-- Modal Header -->
-            <div class="px-6 py-4 bg-sage-700 text-white flex items-center justify-between">
-                <div>
-                    <div class="flex items-center gap-2 text-xs text-sage-100 mb-1">
-                        <span id="modalCategoryBadge" class="bg-sage-600 px-2 py-0.5 rounded">主菜</span>
-                        <span id="modalTimeBadge"><i class="fa-regular fa-clock mr-1"></i>20 分鐘</span>
-                        <span id="modalApplianceBadge"><i class="fa-solid fa-fire-burner mr-1"></i>瓦斯爐/電磁爐</span>
+                <!-- 分頁內容 4：已儲存的一週菜單清單 -->
+            <div id="view-saved" class="hidden bg-white rounded-b-2xl rounded-tr-2xl shadow-sm border border-stone-200/80 p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                    <div>
+                        <h3 class="text-base font-bold text-stone-800">已儲存的一週菜單紀錄</h3>
+                        <p class="text-xs text-stone-500 mt-0.5">點擊「載入這份菜單」即可帶回當天的菜色、條件與採買清單，關掉網頁再打開也會保留。</p>
                     </div>
-                    <h3 id="modalTitle" class="text-xl font-bold">食譜名稱</h3>
-                </div>
-                <button onclick="closeRecipeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Modal Body (可滾動) -->
-            <div class="p-6 overflow-y-auto space-y-6 flex-1">
-                
-                <!-- 內建烹飪計時器小工具 -->
-                <div class="bg-terracotta-50 border border-terracotta-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-stopwatch"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-terracotta-700">料理計時小幫手</div>
-                            <div id="timerDisplay" class="text-2xl font-mono font-bold text-stone-800">05:00</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-wrap justify-center">
-                        <button onclick="setTimer(3)" class="px-2.5 py-1 text-xs bg-white border border-stone-200 rounded-lg hover:bg-stone-50">3分</button>
-                        <button onclick="setTimer(5)" class="px-2.5 py-1 text-xs bg-white border border-stone-200 rounded-lg hover:bg-stone-50">5分</button>
-                        <button onclick="setTimer(10)" class="px-2.5 py-1 text-xs bg-white border border-stone-200 rounded-lg hover:bg-stone-50">10分</button>
-                        <button onclick="setTimer(15)" class="px-2.5 py-1 text-xs bg-white border border-stone-200 rounded-lg hover:bg-stone-50">15分</button>
-                        <button onclick="toggleTimer()" id="timerToggleBtn" class="px-3.5 py-1.5 text-xs font-bold bg-terracotta-600 text-white rounded-lg hover:bg-terracotta-700 ml-1">
-                            開始
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" onclick="exportBackupFile()" class="text-xs px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-download text-sage-600"></i> 匯出備份
+                        </button>
+                        <button type="button" onclick="triggerImportBackupFile()" class="text-xs px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-upload text-terracotta-600"></i> 匯入備份
+                        </button>
+                        <button type="button" onclick="saveCurrentWeekPlan()" class="text-xs px-3.5 py-2 rounded-xl bg-terracotta-600 text-white font-bold hover:bg-terracotta-700 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> 儲存目前這週菜單
                         </button>
                     </div>
                 </div>
-
-                <!-- 食材與調味料比例 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-cream rounded-xl p-4 border border-stone-200/70">
-                        <h4 class="font-bold text-sm text-stone-800 mb-2.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-basket-shopping text-sage-600"></i> 準備食材 (<span id="modalServings">2</span>人份)
-                        </h4>
-                        <ul id="modalIngredients" class="space-y-1.5 text-sm text-stone-700">
-                            <!-- 動態填入 -->
-                        </ul>
-                    </div>
-                    <div class="bg-cream rounded-xl p-4 border border-stone-200/70">
-                        <h4 class="font-bold text-sm text-stone-800 mb-2.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-bottle-droplet text-terracotta-600"></i> 黃金調味料比例
-                        </h4>
-                        <ul id="modalSeasonings" class="space-y-1.5 text-sm text-stone-700">
-                            <!-- 動態填入 -->
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 備料重點 -->
-                <div>
-                    <h4 class="font-bold text-sm text-stone-800 mb-2 flex items-center gap-1.5">
-                        <i class="fa-solid fa-knife-kitchen text-sage-600"></i> 事前備料重點
-                    </h4>
-                    <p id="modalPrep" class="text-sm text-stone-600 bg-stone-50 p-3.5 rounded-xl border border-stone-200/60 leading-relaxed"></p>
-                </div>
-
-                <!-- 烹飪步驟教學 -->
-                <div>
-                    <h4 class="font-bold text-sm text-stone-800 mb-3 flex items-center gap-1.5">
-                        <i class="fa-solid fa-list-ol text-sage-600"></i> 詳細烹飪步驟與火候教學
-                    </h4>
-                    <ol id="modalSteps" class="space-y-3">
-                        <!-- 動態填入 -->
-                    </ol>
-                </div>
-
-                <!-- 主廚不失敗秘訣 -->
-                <div class="bg-sage-50 border border-sage-200 rounded-xl p-4 flex items-start gap-3">
-                    <i class="fa-solid fa-hat-chef text-sage-600 text-lg mt-0.5"></i>
-                    <div>
-                        <h5 class="text-xs font-bold text-sage-800">新手不失敗小撇步</h5>
-                        <p id="modalTip" class="text-xs text-sage-700 mt-1 leading-relaxed"></p>
-                    </div>
+                <div id="savedPlansContainer" class="space-y-3">
+                    <!-- 由 JS 動態生成 -->
                 </div>
             </div>
 
@@ -510,34 +459,34 @@
 
             <!-- 搜尋與分類篩選列 -->
             <div class="p-4 bg-stone-50 border-b border-stone-200 space-y-2.5">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
-                    <input type="text" id="pickerSearchInput" oninput="renderDishPickerList()" placeholder="搜尋菜名或食材（例如：牛肉、蛋、高麗菜、氣炸、電鍋）..."
-                        class="w-full pl-9 pr-4 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:border-terracotta-500 focus:outline-none">
-                </div>
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5" id="pickerCategoryTabs">
-                        <button type="button" onclick="setPickerCategory('matching')" data-pcat="matching" class="picker-cat-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-600 text-white transition">符合目前條件</button>
-                        <button type="button" onclick="setPickerCategory('主菜')" data-pcat="主菜" class="picker-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition">全部主菜</button>
-                        <button type="button" onclick="setPickerCategory('配菜')" data-pcat="配菜" class="picker-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition">全部配菜</button>
-                        <button type="button" onclick="setPickerCategory('湯品')" data-pcat="湯品" class="picker-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition">全部湯品</button>
-                    </div>
-                    <span id="pickerResultCount" class="text-xs text-stone-400"></span>
-                </div>
-            </div>
-
-            <!-- 候選菜品清單 -->
-            <div id="dishPickerList" class="p-4 overflow-y-auto space-y-2.5 flex-1">
-                <!-- 由 JS 動態渲染 -->
-            </div>
-
-            <!-- Picker Footer -->
-            <div class="px-6 py-3 bg-stone-50 border-t border-stone-200 flex items-center justify-between">
-                <button type="button" id="pickerRandomBtn" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 text-xs font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-shuffle"></i> 幫我隨機換一道
+    <!-- 儲存方式說明彈出視窗 (Save Guide Modal) -->
+    <div id="saveGuideModal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-terracotta-600 text-white flex items-center justify-between">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> 菜單與採買清單怎麼存？
+                </h3>
+                <button onclick="closeSaveGuideModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
-                <button type="button" onclick="closeDishPickerModal()" class="px-4 py-2 bg-stone-800 text-white text-xs font-semibold rounded-xl hover:bg-stone-700 transition">
-                    取消
+            </div>
+            <div class="p-6 space-y-4 text-sm text-stone-700">
+                <div class="p-3.5 rounded-xl bg-sage-50 border border-sage-200/80">
+                    <div class="font-bold text-sage-800 mb-1">1. 存進「已存菜單」（最常用）</div>
+                    <p class="text-xs text-sage-700 leading-relaxed">調整好菜色後按「儲存這一周菜單」，就會收進右上角或分頁裡的「已存菜單」，下次打開直接點「載入這份菜單」就能接著煮。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-terracotta-50 border border-terracotta-200/80">
+                    <div class="font-bold text-terracotta-800 mb-1">2. 下載備份檔 / 匯入備份檔（換手機或永久留底）</div>
+                    <p class="text-xs text-terracotta-700 leading-relaxed">按「下載備份檔」會存成一份 <code class="bg-white px-1 py-0.5 rounded">.json</code> 檔到您的裝置；換裝置或想還原時，按「匯入備份檔」選取該檔案即可完整帶回。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
+                    <div class="font-bold text-stone-800 mb-1">3. 複製到 LINE 傳給家人</div>
+                    <p class="text-xs text-stone-600 leading-relaxed">切到「智慧採買清單」分頁，按「複製清單傳到 LINE」，就能把食材勾選狀態與每日菜單貼到聊天室一起看。</p>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-stone-50 border-t border-stone-200 flex justify-end">
+                <button onclick="closeSaveGuideModal()" class="px-5 py-2 bg-stone-800 text-white text-xs font-bold rounded-xl hover:bg-stone-700 transition">
+                    知道了
                 </button>
             </div>
         </div>
@@ -551,251 +500,6 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ==========================================
-        // 雲端記憶模組 (Firestore 儲存與還原)
-        // ==========================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'smart-meal-planner';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let saveTimer = null;
-        let isRestoringState = false;
-
-        function updateCloudStatusUI(text, mode = 'ok') {
-            const badge = document.getElementById('cloudSyncStatus');
-            if (!badge) return;
-            const icon = badge.querySelector('i');
-            const label = badge.querySelector('span');
-            if (mode === 'saving') {
-                badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-terracotta-50 text-terracotta-700 border border-terracotta-200/80';
-                icon.className = 'fa-solid fa-spinner fa-spin text-[11px]';
-            } else {
-                badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70';
-                icon.className = 'fa-solid fa-cloud-check text-[11px]';
-            }
-            label.textContent = text;
-        }
-
-        function serializePlanForCloud(plan) {
-            return (plan || []).map(dayPlan => ({
-                day: dayPlan.day,
-                dishes: (dayPlan.dishes || []).map(item => ({
-                    id: item.id,
-                    isDesignatedEgg: !!item.isDesignatedEgg,
-                    isDesignatedMeat: !!item.isDesignatedMeat
-                })),
-                soups: (dayPlan.soups || []).map(item => ({
-                    id: item.id,
-                    isDesignatedEgg: !!item.isDesignatedEgg,
-                    isDesignatedMeat: !!item.isDesignatedMeat
-                }))
-            }));
-        }
-
-        function hydratePlanFromCloud(rawPlan) {
-            if (!Array.isArray(rawPlan) || rawPlan.length === 0) return [];
-            const recipeMap = new Map(RECIPES.map(r => [r.id, r]));
-            return rawPlan.map((d, idx) => {
-                const rehydrateList = (list) => (Array.isArray(list) ? list : [])
-                    .map(entry => {
-                        const base = recipeMap.get(typeof entry === 'string' ? entry : entry.id);
-                        if (!base) return null;
-                        return {
-                            ...base,
-                            isDesignatedEgg: typeof entry === 'object' ? !!entry.isDesignatedEgg : !!base.hasEgg,
-                            isDesignatedMeat: typeof entry === 'object' ? !!entry.isDesignatedMeat : (base.meatType && base.meatType !== 'veg')
-                        };
-                    })
-                    .filter(Boolean);
-
-                return {
-                    day: d.day || (idx + 1),
-                    dishes: rehydrateList(d.dishes),
-                    soups: rehydrateList(d.soups)
-                };
-            }).filter(d => d.dishes.length > 0 || d.soups.length > 0);
-        }
-
-        function applyStateToControls() {
-            isRestoringState = true;
-            try {
-                document.getElementById('budgetInput').value = appState.budget;
-                document.getElementById('daysInput').value = appState.days;
-                document.getElementById('peopleInput').value = appState.people;
-                document.getElementById('customNotesInput').value = appState.customNotes || '';
-
-                updateCourseUI();
-                selectEggRule(appState.eggRule || 'random', true);
-                selectMeatRule(appState.meatRule || 'must', true);
-                renderMeatTags();
-                renderStoreOptions();
-                renderApplianceTags();
-                selectTimeLimit(appState.timeLimit || 30);
-                renderDietTags();
-                updateBudgetCalculations();
-            } finally {
-                isRestoringState = false;
-            }
-        }
-
-        async function loadSavedStateFromCloud() {
-            if (!db || !currentUser) return false;
-            try {
-                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mealPlannerState', 'current');
-                const snap = await getDoc(docRef);
-                if (!snap.exists()) return false;
-
-                const data = snap.data();
-                appState.budget = typeof data.budget === 'number' ? data.budget : 800;
-                appState.days = typeof data.days === 'number' ? data.days : 3;
-                appState.people = typeof data.people === 'number' ? data.people : 2;
-                appState.dishesCount = typeof data.dishesCount === 'number' ? data.dishesCount : 2;
-                appState.soupsCount = typeof data.soupsCount === 'number' ? data.soupsCount : 1;
-                appState.eggRule = data.eggRule || 'random';
-                appState.selectedMeats = Array.isArray(data.selectedMeats) ? data.selectedMeats : ['beef', 'chicken', 'pork', 'lamb', 'seafood'];
-                appState.meatRule = data.meatRule || 'must';
-                appState.store = data.store || 'pxmart';
-                appState.appliances = Array.isArray(data.appliances) && data.appliances.length > 0 ? data.appliances : ['stove', 'rice_cooker'];
-                appState.timeLimit = typeof data.timeLimit === 'number' ? data.timeLimit : 30;
-                appState.diets = Array.isArray(data.diets) ? data.diets : ['savory', 'zero_waste'];
-                appState.customNotes = data.customNotes || '';
-                appState.checkedItems = (data.checkedItems && typeof data.checkedItems === 'object') ? data.checkedItems : {};
-                appState.activeTab = ['menu', 'shopping', 'recipes'].includes(data.activeTab) ? data.activeTab : 'menu';
-
-                const restoredPlan = hydratePlanFromCloud(data.currentPlan);
-                applyStateToControls();
-
-                if (restoredPlan.length > 0) {
-                    appState.currentPlan = restoredPlan;
-                    refreshPlanSummaryAndShopping();
-                } else {
-                    generateMealPlan(true);
-                }
-
-                switchTab(appState.activeTab);
-                updateCloudStatusUI('已同步記憶', 'ok');
-                return true;
-            } catch (err) {
-                console.error('讀取雲端記憶失敗：', err);
-                return false;
-            }
-        }
-
-        async function saveStateToCloud() {
-            if (!db || !currentUser || isRestoringState) return;
-            try {
-                updateCloudStatusUI('儲存中...', 'saving');
-                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mealPlannerState', 'current');
-                await setDoc(docRef, {
-                    budget: appState.budget,
-                    days: appState.days,
-                    people: appState.people,
-                    dishesCount: appState.dishesCount,
-                    soupsCount: appState.soupsCount,
-                    eggRule: appState.eggRule,
-                    selectedMeats: appState.selectedMeats,
-                    meatRule: appState.meatRule,
-                    store: appState.store,
-                    appliances: appState.appliances,
-                    timeLimit: appState.timeLimit,
-                    diets: appState.diets,
-                    customNotes: appState.customNotes,
-                    checkedItems: appState.checkedItems,
-                    activeTab: appState.activeTab,
-                    currentPlan: serializePlanForCloud(appState.currentPlan),
-                    updatedAt: Date.now()
-                }, { merge: true });
-                updateCloudStatusUI('已同步記憶', 'ok');
-            } catch (err) {
-                console.error('儲存雲端記憶失敗：', err);
-                updateCloudStatusUI('記憶已啟用', 'ok');
-            }
-        }
-
-        function scheduleSaveToCloud() {
-            if (isRestoringState) return;
-            if (!db || !currentUser) return;
-            clearTimeout(saveTimer);
-            saveTimer = setTimeout(() => {
-                saveStateToCloud();
-            }, 350);
-        }
-
-        // 包裝既有互動函式，讓每次調整條件、換菜、勾選食材或切換分頁都能自動記憶
-        const wrapHook = (fnName, afterFn) => {
-            const orig = window[fnName];
-            if (typeof orig === 'function') {
-                window[fnName] = function(...args) {
-                    const res = orig.apply(this, args);
-                    if (!isRestoringState) {
-                        afterFn(...args);
-                    }
-                    return res;
-                };
-            }
-        };
-
-        wrapHook('updateBudgetCalculations', scheduleSaveToCloud);
-        wrapHook('setCourseCount', scheduleSaveToCloud);
-        wrapHook('adjustCourse', scheduleSaveToCloud);
-        wrapHook('selectEggRule', (rule, isInit) => { if (!isInit) scheduleSaveToCloud(); });
-        wrapHook('toggleMeatType', scheduleSaveToCloud);
-        wrapHook('selectAllMeats', scheduleSaveToCloud);
-        wrapHook('selectMeatRule', (rule, isInit) => { if (!isInit) scheduleSaveToCloud(); });
-        wrapHook('selectStore', scheduleSaveToCloud);
-        wrapHook('toggleAppliance', scheduleSaveToCloud);
-        wrapHook('selectTimeLimit', scheduleSaveToCloud);
-        wrapHook('toggleDiet', scheduleSaveToCloud);
-        wrapHook('generateMealPlan', (isInitial) => { if (!isInitial) scheduleSaveToCloud(); });
-        wrapHook('swapDish', scheduleSaveToCloud);
-        wrapHook('applyPickedDish', scheduleSaveToCloud);
-        wrapHook('toggleCheckItem', scheduleSaveToCloud);
-        wrapHook('clearCheckedItems', scheduleSaveToCloud);
-        wrapHook('switchTab', scheduleSaveToCloud);
-        wrapHook('resetToDefaults', scheduleSaveToCloud);
-
-        const notesInput = document.getElementById('customNotesInput');
-        if (notesInput) {
-            notesInput.addEventListener('input', () => {
-                appState.customNotes = notesInput.value.trim();
-                scheduleSaveToCloud();
-            });
-        }
-
-        // 初始化雲端記憶連線並還原上次紀錄
-        (async function initCloudMemory() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
-
-                const restored = await loadSavedStateFromCloud();
-                if (restored) {
-                    showToast('已自動還原您上次的菜單與採買記憶');
-                } else {
-                    await saveStateToCloud();
-                }
-            } catch (err) {
-                console.error('雲端記憶初始化失敗：', err);
-            }
-        })();
-    </script>
     <script>
         // ==========================================
         // 1. 採買通路設定資料 (傳統市場 / 全聯 / 量販店 / 混合)
@@ -5696,6 +5400,8 @@
         // ==========================================
         // 4. 應用程式狀態管理 (State)
         // ==========================================
+        const LOCAL_STORAGE_KEY = 'smart_meal_planner_last_state_v1';
+
         let appState = {
             budget: 800,
             days: 3,
@@ -5711,9 +5417,115 @@
             diets: ['savory', 'zero_waste'],
             customNotes: '',
             currentPlan: [], // [{ day: 1, dishes: [recipe1, recipe2...], soups: [soup1...] }, ...]
+            savedWeekPlans: [], // [{ id, title, savedAt, budget, days, people, dishesCount, soupsCount, store, estimatedCost, plan }, ...]
             checkedItems: {}, // { '高麗菜': true }
             activeTab: 'menu'
         };
+
+        // 將目前菜單與條件存進瀏覽器 localStorage，讓下次打開直接還原
+        function saveStateToLocalStorage() {
+            try {
+                const payload = {
+                    budget: appState.budget,
+                    days: appState.days,
+                    people: appState.people,
+                    dishesCount: appState.dishesCount,
+                    soupsCount: appState.soupsCount,
+                    eggRule: appState.eggRule,
+                    selectedMeats: appState.selectedMeats,
+                    meatRule: appState.meatRule,
+                    store: appState.store,
+                    appliances: appState.appliances,
+                    timeLimit: appState.timeLimit,
+                    diets: appState.diets,
+                    customNotes: appState.customNotes,
+                    checkedItems: appState.checkedItems || {},
+                    savedWeekPlans: (appState.savedWeekPlans || []).slice(0, 12).map(entry => ({
+                        id: entry.id,
+                        title: entry.title,
+                        savedAt: entry.savedAt,
+                        budget: entry.budget,
+                        days: entry.days,
+                        people: entry.people,
+                        dishesCount: entry.dishesCount,
+                        soupsCount: entry.soupsCount,
+                        store: entry.store,
+                        estimatedCost: entry.estimatedCost,
+                        plan: typeof compactPlanIds === 'function' ? compactPlanIds(entry.plan) : entry.plan
+                    })),
+                    activeTab: appState.activeTab || 'menu',
+                    currentPlan: typeof compactPlanIds === 'function' ? compactPlanIds(appState.currentPlan) : appState.currentPlan
+                };
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.warn('無法寫入 localStorage：', err);
+            }
+        }
+
+        // 從瀏覽器 localStorage 還原上次的菜單與設定
+        function restoreStateFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (!data || typeof data !== 'object') return false;
+
+                if (typeof data.budget === 'number') appState.budget = data.budget;
+                if (typeof data.days === 'number') appState.days = data.days;
+                if (typeof data.people === 'number') appState.people = data.people;
+                if (typeof data.dishesCount === 'number') appState.dishesCount = data.dishesCount;
+                if (typeof data.soupsCount === 'number') appState.soupsCount = data.soupsCount;
+                if (data.eggRule) appState.eggRule = data.eggRule;
+                if (Array.isArray(data.selectedMeats)) appState.selectedMeats = data.selectedMeats;
+                if (data.meatRule) appState.meatRule = data.meatRule;
+                if (data.store) appState.store = data.store;
+                if (Array.isArray(data.appliances) && data.appliances.length > 0) appState.appliances = data.appliances;
+                if (typeof data.timeLimit === 'number') appState.timeLimit = data.timeLimit;
+                if (Array.isArray(data.diets)) appState.diets = data.diets;
+                if (typeof data.customNotes === 'string') appState.customNotes = data.customNotes;
+                if (data.checkedItems && typeof data.checkedItems === 'object') appState.checkedItems = data.checkedItems;
+                if (['menu', 'shopping', 'recipes', 'saved'].includes(data.activeTab)) {
+                    appState.activeTab = data.activeTab;
+                }
+                if (Array.isArray(data.savedWeekPlans)) {
+                    appState.savedWeekPlans = data.savedWeekPlans.map(entry => ({
+                        ...entry,
+                        plan: typeof expandPlanIds === 'function' ? expandPlanIds(entry.plan) : (entry.plan || [])
+                    }));
+                }
+
+                const restoredPlan = typeof expandPlanIds === 'function'
+                    ? expandPlanIds(data.currentPlan)
+                    : [];
+
+                if (restoredPlan.length === 0) return false;
+
+                document.getElementById('budgetInput').value = appState.budget;
+                document.getElementById('daysInput').value = appState.days;
+                document.getElementById('peopleInput').value = appState.people;
+                document.getElementById('customNotesInput').value = appState.customNotes || '';
+
+                updateCourseUI();
+                selectEggRule(appState.eggRule, true);
+                selectMeatRule(appState.meatRule, true);
+                renderMeatTags();
+                renderStoreOptions();
+                renderApplianceTags();
+                selectTimeLimit(appState.timeLimit);
+                renderDietTags();
+                updateBudgetCalculations();
+
+                appState.currentPlan = restoredPlan;
+                refreshPlanSummaryAndShopping();
+                renderSavedWeekPlans();
+                switchTab(appState.activeTab);
+                hasCloudRestored = true;
+                return true;
+            } catch (err) {
+                console.warn('讀取 localStorage 失敗：', err);
+                return false;
+            }
+        }
 
         // 計時器狀態
         let timerState = {
@@ -5725,6 +5537,8 @@
         // ==========================================
         // 5. 初始化與 UI 渲染控制
         // ==========================================
+        let hasCloudRestored = false;
+
         window.onload = function() {
             renderStoreOptions();
             renderApplianceTags();
@@ -5734,7 +5548,17 @@
             selectEggRule(appState.eggRule, true);
             selectMeatRule(appState.meatRule, true);
             updateBudgetCalculations();
-            generateMealPlan(true); // 初始靜默生成一份範例菜單
+            renderSavedWeekPlans();
+
+            const restoredLocal = restoreStateFromLocalStorage();
+            if (!restoredLocal) {
+                // 延遲一點讓雲端記憶優先還原；若無雲端紀錄則生成初始菜單
+                setTimeout(() => {
+                    if (!hasCloudRestored && (!appState.currentPlan || appState.currentPlan.length === 0)) {
+                        generateMealPlan(true);
+                    }
+                }, 350);
+            }
         };
 
         // 肉類與海鮮選擇控制
@@ -6182,6 +6006,7 @@
 
             appState.currentPlan = plan;
             refreshPlanSummaryAndShopping();
+            saveStateToLocalStorage();
 
             if (!isInitial) {
                 const extras = [];
@@ -6388,6 +6213,7 @@
             };
 
             refreshPlanSummaryAndShopping();
+            saveStateToLocalStorage();
             showToast(`第 ${currentDay.day} 天已換成「${nextRecipe.name}」`);
         }
 
@@ -6555,6 +6381,7 @@
 
             closeDishPickerModal();
             refreshPlanSummaryAndShopping();
+            saveStateToLocalStorage();
             showToast(`已將第 ${currentDay.day} 天的菜品改為「${chosen.name}」`);
         }
 
@@ -6662,11 +6489,13 @@
         function toggleCheckItem(itemName) {
             appState.checkedItems[itemName] = !appState.checkedItems[itemName];
             renderSmartShoppingList();
+            saveStateToLocalStorage();
         }
 
         function clearCheckedItems() {
             appState.checkedItems = {};
             renderSmartShoppingList();
+            saveStateToLocalStorage();
             showToast('已清除所有勾選標記');
         }
 
@@ -6758,9 +6587,10 @@
         // 分頁切換控制
         function switchTab(tabName) {
             appState.activeTab = tabName;
-            ['menu', 'shopping', 'recipes'].forEach(t => {
+            ['menu', 'shopping', 'recipes', 'saved'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 const view = document.getElementById(`view-${t}`);
+                if (!btn || !view) return;
                 if (t === tabName) {
                     btn.className = 'tab-active py-4 px-2 text-sm whitespace-nowrap flex items-center gap-2 transition';
                     view.classList.remove('hidden');
@@ -6769,6 +6599,327 @@
                     view.classList.add('hidden');
                 }
             });
+            if (tabName === 'saved') {
+                renderSavedWeekPlans();
+            }
+            saveStateToLocalStorage();
+        }
+
+        // ==========================================
+        // 7.1 儲存說明視窗與備份檔匯出 / 匯入
+        // ==========================================
+        function openSaveGuideModal() {
+            const modal = document.getElementById('saveGuideModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeSaveGuideModal() {
+            const modal = document.getElementById('saveGuideModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function compactPlanIds(plan) {
+            return (plan || []).map(dayPlan => ({
+                day: dayPlan.day,
+                dishes: (dayPlan.dishes || []).map(item => ({
+                    id: item.id,
+                    isDesignatedEgg: !!item.isDesignatedEgg,
+                    isDesignatedMeat: !!item.isDesignatedMeat
+                })),
+                soups: (dayPlan.soups || []).map(item => ({
+                    id: item.id,
+                    isDesignatedEgg: !!item.isDesignatedEgg,
+                    isDesignatedMeat: !!item.isDesignatedMeat
+                }))
+            }));
+        }
+
+        function expandPlanIds(rawPlan) {
+            if (!Array.isArray(rawPlan) || rawPlan.length === 0) return [];
+            const recipeMap = new Map(RECIPES.map(r => [r.id, r]));
+            return rawPlan.map((d, idx) => {
+                const hydrate = (list) => (Array.isArray(list) ? list : [])
+                    .map(entry => {
+                        const base = recipeMap.get(typeof entry === 'string' ? entry : entry.id);
+                        if (!base) return null;
+                        return {
+                            ...base,
+                            isDesignatedEgg: typeof entry === 'object' ? !!entry.isDesignatedEgg : !!base.hasEgg,
+                            isDesignatedMeat: typeof entry === 'object' ? !!entry.isDesignatedMeat : (base.meatType && base.meatType !== 'veg')
+                        };
+                    })
+                    .filter(Boolean);
+
+                return {
+                    day: d.day || (idx + 1),
+                    dishes: hydrate(d.dishes),
+                    soups: hydrate(d.soups)
+                };
+            }).filter(d => d.dishes.length > 0 || d.soups.length > 0);
+        }
+
+        function exportBackupFile() {
+            try {
+                const payload = {
+                    app: '美日菜單',
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    settings: {
+                        budget: appState.budget,
+                        days: appState.days,
+                        people: appState.people,
+                        dishesCount: appState.dishesCount,
+                        soupsCount: appState.soupsCount,
+                        eggRule: appState.eggRule,
+                        selectedMeats: appState.selectedMeats,
+                        meatRule: appState.meatRule,
+                        store: appState.store,
+                        appliances: appState.appliances,
+                        timeLimit: appState.timeLimit,
+                        diets: appState.diets,
+                        customNotes: appState.customNotes
+                    },
+                    checkedItems: appState.checkedItems || {},
+                    currentPlan: compactPlanIds(appState.currentPlan),
+                    savedWeekPlans: (appState.savedWeekPlans || []).map(entry => ({
+                        id: entry.id,
+                        title: entry.title,
+                        savedAt: entry.savedAt,
+                        budget: entry.budget,
+                        days: entry.days,
+                        people: entry.people,
+                        dishesCount: entry.dishesCount,
+                        soupsCount: entry.soupsCount,
+                        store: entry.store,
+                        estimatedCost: entry.estimatedCost,
+                        plan: compactPlanIds(entry.plan)
+                    }))
+                };
+
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const now = new Date();
+                const stamp = `${now.getFullYear()}${(now.getMonth() + 1).toString().padStart(2, '0')}${now.getDate().toString().padStart(2, '0')}`;
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `美日菜單備份_${stamp}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('已下載備份檔（.json）！');
+            } catch (err) {
+                console.error('匯出備份檔失敗：', err);
+                showToast('匯出備份檔失敗，請再試一次');
+            }
+        }
+
+        function triggerImportBackupFile() {
+            const input = document.getElementById('backupFileInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleImportBackupFile(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(String(e.target?.result || '{}'));
+                    const settings = parsed.settings || parsed;
+
+                    if (typeof settings.budget === 'number') appState.budget = settings.budget;
+                    if (typeof settings.days === 'number') appState.days = settings.days;
+                    if (typeof settings.people === 'number') appState.people = settings.people;
+                    if (typeof settings.dishesCount === 'number') appState.dishesCount = settings.dishesCount;
+                    if (typeof settings.soupsCount === 'number') appState.soupsCount = settings.soupsCount;
+                    if (settings.eggRule) appState.eggRule = settings.eggRule;
+                    if (Array.isArray(settings.selectedMeats)) appState.selectedMeats = settings.selectedMeats;
+                    if (settings.meatRule) appState.meatRule = settings.meatRule;
+                    if (settings.store) appState.store = settings.store;
+                    if (Array.isArray(settings.appliances) && settings.appliances.length > 0) appState.appliances = settings.appliances;
+                    if (typeof settings.timeLimit === 'number') appState.timeLimit = settings.timeLimit;
+                    if (Array.isArray(settings.diets)) appState.diets = settings.diets;
+                    if (typeof settings.customNotes === 'string') appState.customNotes = settings.customNotes;
+                    if (parsed.checkedItems && typeof parsed.checkedItems === 'object') appState.checkedItems = parsed.checkedItems;
+
+                    if (Array.isArray(parsed.savedWeekPlans)) {
+                        appState.savedWeekPlans = parsed.savedWeekPlans.map(entry => ({
+                            ...entry,
+                            plan: expandPlanIds(entry.plan)
+                        }));
+                    }
+
+                    const importedCurrentPlan = expandPlanIds(parsed.currentPlan);
+                    if (importedCurrentPlan.length > 0) {
+                        appState.currentPlan = importedCurrentPlan;
+                    }
+
+                    document.getElementById('budgetInput').value = appState.budget;
+                    document.getElementById('daysInput').value = appState.days;
+                    document.getElementById('peopleInput').value = appState.people;
+                    document.getElementById('customNotesInput').value = appState.customNotes || '';
+
+                    updateCourseUI();
+                    selectEggRule(appState.eggRule, true);
+                    selectMeatRule(appState.meatRule, true);
+                    renderMeatTags();
+                    renderStoreOptions();
+                    renderApplianceTags();
+                    selectTimeLimit(appState.timeLimit);
+                    renderDietTags();
+                    updateBudgetCalculations();
+                    refreshPlanSummaryAndShopping();
+                    renderSavedWeekPlans();
+                    saveStateToLocalStorage();
+
+                    if (typeof scheduleSaveToCloud === 'function') {
+                        scheduleSaveToCloud();
+                    }
+                    showToast('已成功匯入備份檔並還原菜單！');
+                } catch (err) {
+                    console.error('匯入備份檔失敗：', err);
+                    showToast('無法讀取此備份檔，請確認是否為美日菜單匯出的 .json 檔');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // ==========================================
+        // 7. 已儲存的一週菜單管理 (存檔 / 載入 / 刪除)
+        // ==========================================
+        function clonePlanSnapshot(plan) {
+            return (plan || []).map(dayPlan => ({
+                day: dayPlan.day,
+                dishes: (dayPlan.dishes || []).map(d => ({ ...d })),
+                soups: (dayPlan.soups || []).map(s => ({ ...s }))
+            }));
+        }
+
+        function saveCurrentWeekPlan() {
+            if (!Array.isArray(appState.currentPlan) || appState.currentPlan.length === 0) {
+                showToast('目前還沒有可儲存的菜單喔！');
+                return;
+            }
+
+            const storeObj = STORES.find(s => s.id === appState.store) || STORES[1];
+            const estimatedCost = appState.currentPlan.reduce((sum, dayPlan) => {
+                return sum + [...dayPlan.dishes, ...dayPlan.soups].reduce((dSum, r) => dSum + calculateDishPrice(r), 0);
+            }, 0);
+
+            const now = new Date();
+            const dateLabel = `${now.getMonth() + 1}/${now.getDate()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            const snapshot = {
+                id: `week_${Date.now()}`,
+                title: `${appState.days}天菜單 • ${appState.people}人份 (${storeObj.name.split(' ')[0]})`,
+                savedAt: dateLabel,
+                budget: appState.budget,
+                days: appState.days,
+                people: appState.people,
+                dishesCount: appState.dishesCount,
+                soupsCount: appState.soupsCount,
+                store: appState.store,
+                estimatedCost,
+                plan: clonePlanSnapshot(appState.currentPlan)
+            };
+
+            appState.savedWeekPlans = [snapshot, ...(appState.savedWeekPlans || [])].slice(0, 12);
+            renderSavedWeekPlans();
+            saveStateToLocalStorage();
+            showToast(`已儲存這份菜單（${snapshot.title}）！`);
+        }
+
+        function loadSavedWeekPlan(planId) {
+            const target = (appState.savedWeekPlans || []).find(item => item.id === planId);
+            if (!target || !Array.isArray(target.plan)) return;
+
+            appState.budget = target.budget || appState.budget;
+            appState.days = target.days || target.plan.length || appState.days;
+            appState.people = target.people || appState.people;
+            appState.dishesCount = target.dishesCount || appState.dishesCount;
+            appState.soupsCount = typeof target.soupsCount === 'number' ? target.soupsCount : appState.soupsCount;
+            if (target.store) {
+                appState.store = target.store;
+                renderStoreOptions();
+            }
+
+            document.getElementById('budgetInput').value = appState.budget;
+            document.getElementById('daysInput').value = appState.days;
+            document.getElementById('peopleInput').value = appState.people;
+            updateCourseUI();
+            updateBudgetCalculations();
+
+            appState.currentPlan = clonePlanSnapshot(target.plan);
+            appState.checkedItems = {};
+            refreshPlanSummaryAndShopping();
+            saveStateToLocalStorage();
+            switchTab('menu');
+            showToast(`已載入「${target.title}」`);
+        }
+
+        function deleteSavedWeekPlan(planId) {
+            appState.savedWeekPlans = (appState.savedWeekPlans || []).filter(item => item.id !== planId);
+            renderSavedWeekPlans();
+            saveStateToLocalStorage();
+            showToast('已刪除該份已存菜單');
+        }
+
+        function renderSavedWeekPlans() {
+            const list = appState.savedWeekPlans || [];
+            const badge = document.getElementById('savedPlansCountBadge');
+            if (badge) badge.textContent = list.length;
+
+            const container = document.getElementById('savedPlansContainer');
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-cream rounded-2xl border border-dashed border-stone-300 text-stone-500">
+                        <i class="fa-regular fa-bookmark text-2xl mb-2 block text-stone-400"></i>
+                        <div class="text-sm font-bold text-stone-700">尚未儲存任何一週菜單</div>
+                        <p class="text-xs text-stone-500 mt-1">搭配好滿意的菜單後，按「儲存這一周菜單」就能留存在這裡隨時叫出來看。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(entry => {
+                const storeObj = STORES.find(s => s.id === entry.store) || STORES[1];
+                const previewDays = (entry.plan || []).slice(0, 3).map(d => {
+                    const names = [...(d.dishes || []), ...(d.soups || [])].map(r => r.name).join('、');
+                    return `<div class="text-xs text-stone-600 truncate"><span class="font-bold text-sage-700">第${d.day}天：</span>${names || '無菜色'}</div>`;
+                }).join('');
+                const moreDaysCount = Math.max(0, (entry.plan || []).length - 3);
+
+                return `
+                    <div class="rounded-2xl border border-stone-200/90 bg-cream/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-sage-400 transition">
+                        <div class="space-y-1.5 min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-bold text-stone-800">${entry.title}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-600">${storeObj.name}</span>
+                                <span class="text-[11px] font-bold text-terracotta-700 bg-terracotta-50 px-2 py-0.5 rounded-full">約 $${(entry.estimatedCost || 0).toLocaleString()}</span>
+                            </div>
+                            <div class="text-[11px] text-stone-400">儲存於 ${entry.savedAt} • 預算 $${(entry.budget || 0).toLocaleString()}</div>
+                            <div class="pt-1 space-y-0.5">
+                                ${previewDays}
+                                ${moreDaysCount > 0 ? `<div class="text-[11px] text-stone-400">...還有 ${moreDaysCount} 天菜單</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="loadSavedWeekPlan('${entry.id}')" class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-open"></i> 載入這份菜單
+                            </button>
+                            <button type="button" onclick="deleteSavedWeekPlan('${entry.id}')" title="刪除紀錄" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-stone-500 hover:text-rose-600 border border-stone-200 text-xs transition">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // ==========================================
@@ -6905,6 +7056,7 @@
             renderDietTags();
             updateBudgetCalculations();
             generateMealPlan();
+            saveStateToLocalStorage();
             showToast('已恢復預設規劃條件');
         }
 
@@ -6957,6 +7109,301 @@
             }
             showToast(tip);
         }
+
+        // 通知雲端記憶模組主程式與 appState 已就緒
+        window.dispatchEvent(new Event('mealPlannerReady'));
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 雲端記憶模組 (Firestore 儲存與還原)
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'smart-meal-planner';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let saveTimer = null;
+        let isRestoringState = false;
+        let cloudHooksAttached = false;
+
+        function updateCloudStatusUI(text, mode = 'ok') {
+            const badge = document.getElementById('cloudSyncStatus');
+            if (!badge) return;
+            const icon = badge.querySelector('i');
+            const label = badge.querySelector('span');
+            if (mode === 'saving') {
+                badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-terracotta-50 text-terracotta-700 border border-terracotta-200/80';
+                icon.className = 'fa-solid fa-spinner fa-spin text-[11px]';
+            } else {
+                badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-200/70';
+                icon.className = 'fa-solid fa-cloud-check text-[11px]';
+            }
+            label.textContent = text;
+        }
+
+        function serializePlanForCloud(plan) {
+            return (plan || []).map(dayPlan => ({
+                day: dayPlan.day,
+                dishes: (dayPlan.dishes || []).map(item => ({
+                    id: item.id,
+                    isDesignatedEgg: !!item.isDesignatedEgg,
+                    isDesignatedMeat: !!item.isDesignatedMeat
+                })),
+                soups: (dayPlan.soups || []).map(item => ({
+                    id: item.id,
+                    isDesignatedEgg: !!item.isDesignatedEgg,
+                    isDesignatedMeat: !!item.isDesignatedMeat
+                }))
+            }));
+        }
+
+        function hydratePlanFromCloud(rawPlan) {
+            if (!Array.isArray(rawPlan) || rawPlan.length === 0) return [];
+            const recipeMap = new Map(RECIPES.map(r => [r.id, r]));
+            return rawPlan.map((d, idx) => {
+                const rehydrateList = (list) => (Array.isArray(list) ? list : [])
+                    .map(entry => {
+                        const base = recipeMap.get(typeof entry === 'string' ? entry : entry.id);
+                        if (!base) return null;
+                        return {
+                            ...base,
+                            isDesignatedEgg: typeof entry === 'object' ? !!entry.isDesignatedEgg : !!base.hasEgg,
+                            isDesignatedMeat: typeof entry === 'object' ? !!entry.isDesignatedMeat : (base.meatType && base.meatType !== 'veg')
+                        };
+                    })
+                    .filter(Boolean);
+
+                return {
+                    day: d.day || (idx + 1),
+                    dishes: rehydrateList(d.dishes),
+                    soups: rehydrateList(d.soups)
+                };
+            }).filter(d => d.dishes.length > 0 || d.soups.length > 0);
+        }
+
+        function applyStateToControls() {
+            isRestoringState = true;
+            try {
+                document.getElementById('budgetInput').value = appState.budget;
+                document.getElementById('daysInput').value = appState.days;
+                document.getElementById('peopleInput').value = appState.people;
+                document.getElementById('customNotesInput').value = appState.customNotes || '';
+
+                updateCourseUI();
+                selectEggRule(appState.eggRule || 'random', true);
+                selectMeatRule(appState.meatRule || 'must', true);
+                renderMeatTags();
+                renderStoreOptions();
+                renderApplianceTags();
+                selectTimeLimit(appState.timeLimit || 30);
+                renderDietTags();
+                updateBudgetCalculations();
+            } finally {
+                isRestoringState = false;
+            }
+        }
+
+        async function loadSavedStateFromCloud() {
+            if (!db || !currentUser || typeof appState === 'undefined') return false;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mealPlannerState', 'current');
+                const snap = await getDoc(docRef);
+                if (!snap.exists()) return false;
+
+                const data = snap.data();
+                appState.budget = typeof data.budget === 'number' ? data.budget : 800;
+                appState.days = typeof data.days === 'number' ? data.days : 3;
+                appState.people = typeof data.people === 'number' ? data.people : 2;
+                appState.dishesCount = typeof data.dishesCount === 'number' ? data.dishesCount : 2;
+                appState.soupsCount = typeof data.soupsCount === 'number' ? data.soupsCount : 1;
+                appState.eggRule = data.eggRule || 'random';
+                appState.selectedMeats = Array.isArray(data.selectedMeats) ? data.selectedMeats : ['beef', 'chicken', 'pork', 'lamb', 'seafood'];
+                appState.meatRule = data.meatRule || 'must';
+                appState.store = data.store || 'pxmart';
+                appState.appliances = Array.isArray(data.appliances) && data.appliances.length > 0 ? data.appliances : ['stove', 'rice_cooker'];
+                appState.timeLimit = typeof data.timeLimit === 'number' ? data.timeLimit : 30;
+                appState.diets = Array.isArray(data.diets) ? data.diets : ['savory', 'zero_waste'];
+                appState.customNotes = data.customNotes || '';
+                appState.checkedItems = (data.checkedItems && typeof data.checkedItems === 'object') ? data.checkedItems : {};
+                appState.savedWeekPlans = Array.isArray(data.savedWeekPlans) ? data.savedWeekPlans : [];
+                appState.activeTab = ['menu', 'shopping', 'recipes', 'saved'].includes(data.activeTab) ? data.activeTab : 'menu';
+
+                const restoredPlan = hydratePlanFromCloud(data.currentPlan);
+                applyStateToControls();
+
+                if (restoredPlan.length > 0) {
+                    appState.currentPlan = restoredPlan;
+                    refreshPlanSummaryAndShopping();
+                } else {
+                    generateMealPlan(true);
+                }
+
+                renderSavedWeekPlans();
+                hasCloudRestored = true;
+                switchTab(appState.activeTab);
+                updateCloudStatusUI('已同步記憶', 'ok');
+                return true;
+            } catch (err) {
+                console.error('讀取雲端記憶失敗：', err);
+                return false;
+            }
+        }
+
+        async function saveStateToCloud() {
+            if (!db || !currentUser || isRestoringState || typeof appState === 'undefined') return;
+            try {
+                updateCloudStatusUI('儲存中...', 'saving');
+                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mealPlannerState', 'current');
+                const compactSavedPlans = (appState.savedWeekPlans || []).slice(0, 12).map(entry => ({
+                    id: entry.id,
+                    title: entry.title,
+                    savedAt: entry.savedAt,
+                    budget: entry.budget,
+                    days: entry.days,
+                    people: entry.people,
+                    dishesCount: entry.dishesCount,
+                    soupsCount: entry.soupsCount,
+                    store: entry.store,
+                    estimatedCost: entry.estimatedCost,
+                    plan: serializePlanForCloud(entry.plan)
+                }));
+                await setDoc(docRef, {
+                    budget: appState.budget,
+                    days: appState.days,
+                    people: appState.people,
+                    dishesCount: appState.dishesCount,
+                    soupsCount: appState.soupsCount,
+                    eggRule: appState.eggRule,
+                    selectedMeats: appState.selectedMeats,
+                    meatRule: appState.meatRule,
+                    store: appState.store,
+                    appliances: appState.appliances,
+                    timeLimit: appState.timeLimit,
+                    diets: appState.diets,
+                    customNotes: appState.customNotes,
+                    checkedItems: appState.checkedItems,
+                    savedWeekPlans: compactSavedPlans,
+                    activeTab: appState.activeTab,
+                    currentPlan: serializePlanForCloud(appState.currentPlan),
+                    updatedAt: Date.now()
+                }, { merge: true });
+                updateCloudStatusUI('已同步記憶', 'ok');
+            } catch (err) {
+                console.error('儲存雲端記憶失敗：', err);
+                updateCloudStatusUI('記憶已啟用', 'ok');
+            }
+        }
+
+        function scheduleSaveToCloud() {
+            if (isRestoringState || typeof appState === 'undefined') return;
+            if (!db || !currentUser) return;
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                saveStateToCloud();
+            }, 350);
+        }
+
+        function attachCloudHooks() {
+            if (cloudHooksAttached || typeof appState === 'undefined') return;
+            cloudHooksAttached = true;
+
+            // 包裝既有互動函式，讓每次調整條件、換菜、勾選食材或切換分頁都能自動記憶
+            const wrapHook = (fnName, afterFn) => {
+                const orig = window[fnName];
+                if (typeof orig === 'function') {
+                    window[fnName] = function(...args) {
+                        const res = orig.apply(this, args);
+                        if (!isRestoringState) {
+                            afterFn(...args);
+                        }
+                        return res;
+                    };
+                }
+            };
+
+            wrapHook('updateBudgetCalculations', scheduleSaveToCloud);
+            wrapHook('setCourseCount', scheduleSaveToCloud);
+            wrapHook('adjustCourse', scheduleSaveToCloud);
+            wrapHook('selectEggRule', (rule, isInit) => { if (!isInit) scheduleSaveToCloud(); });
+            wrapHook('toggleMeatType', scheduleSaveToCloud);
+            wrapHook('selectAllMeats', scheduleSaveToCloud);
+            wrapHook('selectMeatRule', (rule, isInit) => { if (!isInit) scheduleSaveToCloud(); });
+            wrapHook('selectStore', scheduleSaveToCloud);
+            wrapHook('toggleAppliance', scheduleSaveToCloud);
+            wrapHook('selectTimeLimit', scheduleSaveToCloud);
+            wrapHook('toggleDiet', scheduleSaveToCloud);
+            wrapHook('generateMealPlan', (isInitial) => { if (!isInitial) scheduleSaveToCloud(); });
+            wrapHook('swapDish', scheduleSaveToCloud);
+            wrapHook('applyPickedDish', scheduleSaveToCloud);
+            wrapHook('saveCurrentWeekPlan', scheduleSaveToCloud);
+            wrapHook('loadSavedWeekPlan', scheduleSaveToCloud);
+            wrapHook('deleteSavedWeekPlan', scheduleSaveToCloud);
+            wrapHook('handleImportBackupFile', scheduleSaveToCloud);
+            wrapHook('toggleCheckItem', scheduleSaveToCloud);
+            wrapHook('clearCheckedItems', scheduleSaveToCloud);
+            wrapHook('switchTab', scheduleSaveToCloud);
+            wrapHook('resetToDefaults', scheduleSaveToCloud);
+
+            const notesInput = document.getElementById('customNotesInput');
+            if (notesInput) {
+                notesInput.addEventListener('input', () => {
+                    appState.customNotes = notesInput.value.trim();
+                    scheduleSaveToCloud();
+                });
+            }
+        }
+
+        function waitForAppStateReady() {
+            return new Promise((resolve) => {
+                if (typeof appState !== 'undefined') {
+                    resolve();
+                    return;
+                }
+                window.addEventListener('mealPlannerReady', () => resolve(), { once: true });
+                window.addEventListener('DOMContentLoaded', () => {
+                    if (typeof appState !== 'undefined') resolve();
+                }, { once: true });
+            });
+        }
+
+        // 初始化雲端記憶連線並還原上次紀錄
+        (async function initCloudMemory() {
+            try {
+                await waitForAppStateReady();
+                attachCloudHooks();
+
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    updateCloudStatusUI('本機階段記憶', 'ok');
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const restored = await loadSavedStateFromCloud();
+                if (restored) {
+                    showToast('已自動還原您上次的菜單與採買記憶');
+                } else if (Array.isArray(appState.currentPlan) && appState.currentPlan.length > 0) {
+                    await saveStateToCloud();
+                }
+            } catch (err) {
+                console.error('雲端記憶初始化失敗：', err);
+            }
+        })();
     </script>
 </body>
 </html>
